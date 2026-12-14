@@ -1,0 +1,9 @@
+<section class="panel filters" id="filters" aria-labelledby="filter-title" data-collapsible{% if filter_form.errors %} data-invalid{% endif %}>
+  <h2 id="filter-title">Filter baskets</h2>
+  <p class="panel-description">A basket contains one member’s items for one day. {% include "partials/help.html" with key="filters" label="basket filters" tip="Enter part of a name or select “Match the full item name” for an exact match." only %}</p>
+  <form class="filter-form" method="get" action="{% url destination %}">
+    {% if activity %}{% include "partials/activity_fields.html" %}{% endif %}
+    {{ filter_form.as_p }}
+    <div class="form-actions"><button class="button" type="submit">Apply filters</button><a class="button button-quiet" href="{% url destination %}">Reset filters</a></div>
+  </form>
+</section>

@@ -1,0 +1,113 @@
+{
+  "kind": "Automated developer checks, independent user acceptance outstanding",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "playwright": "1.62.1",
+  "unanticipated_http_or_script_errors": 0,
+  "observations": {
+    "U1": {
+      "records": 38765,
+      "baskets": 14963,
+      "members": 3898,
+      "items": 167
+    },
+    "U2": {
+      "partial": {
+        "records": 8827,
+        "baskets": 2958,
+        "members": 2087,
+        "items": 159,
+        "export_matches_independent_counter": true,
+        "baskets_containing_other_vegetables": 276
+      },
+      "exact": {
+        "records": 7123,
+        "baskets": 2363,
+        "members": 1786,
+        "items": 156,
+        "export_matches_independent_counter": true,
+        "baskets_containing_other_vegetables": 222
+      }
+    },
+    "U3": {
+      "choice": "whole milk",
+      "options": 4,
+      "keys": [
+        "ArrowDown",
+        "Enter"
+      ],
+      "minimum": 20,
+      "count": {
+        "item": "other vegetables",
+        "shared": 222
+      },
+      "lift": {
+        "item": "semi-finished bread",
+        "shared": 25,
+        "lift": 1.115
+      }
+    },
+    "U4": {
+      "reversed_date_http": 400,
+      "invalid_export_links": 0,
+      "after_correction": 10
+    },
+    "U5": {
+      "checks": [
+        {
+          "viewport_css_px": [
+            640,
+            400
+          ],
+          "tab_targets_with_outline": [
+            "filter button",
+            "item filter",
+            "item frequencies",
+            "network degrees",
+            "network pairs"
+          ],
+          "visible_nodes_table_rows": 28,
+          "pair_table_rows": 20,
+          "document_overflow_px": 0
+        },
+        {
+          "viewport_css_px": [
+            320,
+            568
+          ],
+          "tab_targets_with_outline": [
+            "filter button",
+            "item filter",
+            "item frequencies",
+            "network degrees",
+            "network pairs"
+          ],
+          "visible_nodes_table_rows": 28,
+          "pair_table_rows": 20,
+          "document_overflow_px": 0
+        }
+      ],
+      "scope": "CSS viewports only. Native 200% zoom and perceived readability require a human reviewer."
+    },
+    "U6": {
+      "accepted": 2,
+      "rejected": 1,
+      "confirmed": false,
+      "records_after_preview": 38765,
+      "downloaded_rejection_line": 4,
+      "downloaded_reason": "Transaction date is not a valid calendar date.",
+      "database_import_batches_after_walkthrough": 1
+    },
+    "U7": {
+      "tabs": 2,
+      "stale_delete_refused": true,
+      "retained_new_value": true,
+      "version_delta": 1,
+      "database_retained_edit": true
+    }
+  },
+  "recorded_utc": "2026-12-14T00:12:54+00:00",
+  "platform": "Windows",
+  "python": "3.14.5",
+  "django": "5.2.20",
+  "course_export_sha256": "7ff8c6ace9b316cee0186bc71130d8e1502d6efe94e3f97c400c1f5da407e270"
+}

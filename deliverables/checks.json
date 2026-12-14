@@ -1,0 +1,59 @@
+{
+  "source_sha256": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd",
+  "cleaning": {
+    "input_rows": 38765,
+    "accepted_rows": 38765,
+    "rejected_rows": 0,
+    "duplicate_candidates": 1491,
+    "duplicates_removed": 0,
+    "normalised_item_rows": 823,
+    "duplicate_policy": "preserve",
+    "date_format": "%d-%m-%Y",
+    "rule_version": "basket-cleaning-v2",
+    "source_hash": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd"
+  },
+  "totals": {
+    "records": 38765,
+    "members": 3898,
+    "items": 167,
+    "baskets": 14963
+  },
+  "application_migrations": [
+    "0001_initial",
+    "0002_importoperation",
+    "0003_datasetrevision"
+  ],
+  "normalised_input_equals_database_and_export": true,
+  "verified_member_ranks": 3898,
+  "verified_recommendations": 5,
+  "verified_charts": [
+    "items",
+    "trend",
+    "sizes",
+    "ecdf",
+    "members",
+    "network"
+  ],
+  "weighted_pair_count": 37686,
+  "distinct_edges": 6260,
+  "duplicate_groups": 732,
+  "excess_observations": 759,
+  "size_counts": {
+    "1": 205,
+    "2": 10012,
+    "3": 2727,
+    "4": 1273,
+    "5": 338,
+    "6": 179,
+    "7": 113,
+    "8": 96,
+    "9": 19,
+    "10": 1
+  },
+  "displayed_bars": {
+    "items": 10,
+    "members": 20
+  },
+  "network_pairs": 20,
+  "network_products": 28
+}

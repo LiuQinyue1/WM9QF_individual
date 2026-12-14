@@ -1,0 +1,72 @@
+[
+  {
+    "item": "semi-finished bread",
+    "cooccurrence": 25,
+    "source_baskets": 2363,
+    "target_baskets": 142,
+    "total_baskets": 14963,
+    "support": 0.001670787943594199,
+    "confidence": 0.010579771476936098,
+    "baseline_rate": 0.009490075519615051,
+    "lift": 1.1148247930239072,
+    "support_pct": 0.1670787943594199,
+    "confidence_pct": 1.0579771476936097,
+    "baseline_pct": 0.9490075519615051
+  },
+  {
+    "item": "detergent",
+    "cooccurrence": 21,
+    "source_baskets": 2363,
+    "target_baskets": 129,
+    "total_baskets": 14963,
+    "support": 0.001403461872619127,
+    "confidence": 0.008887008040626322,
+    "baseline_rate": 0.008621265788946068,
+    "lift": 1.0308240411774547,
+    "support_pct": 0.1403461872619127,
+    "confidence_pct": 0.8887008040626322,
+    "baseline_pct": 0.8621265788946068
+  },
+  {
+    "item": "ham",
+    "cooccurrence": 41,
+    "source_baskets": 2363,
+    "target_baskets": 256,
+    "total_baskets": 14963,
+    "support": 0.0027400922274944863,
+    "confidence": 0.017350825222175202,
+    "baseline_rate": 0.0171088685424046,
+    "lift": 1.0141421789039358,
+    "support_pct": 0.2740092227494486,
+    "confidence_pct": 1.7350825222175201,
+    "baseline_pct": 1.71088685424046
+  },
+  {
+    "item": "bottled beer",
+    "cooccurrence": 107,
+    "source_baskets": 2363,
+    "target_baskets": 678,
+    "total_baskets": 14963,
+    "support": 0.007150972398583172,
+    "confidence": 0.0452814219212865,
+    "baseline_rate": 0.04531176903027468,
+    "lift": 0.999330259894115,
+    "support_pct": 0.7150972398583172,
+    "confidence_pct": 4.52814219212865,
+    "baseline_pct": 4.531176903027468
+  },
+  {
+    "item": "candy",
+    "cooccurrence": 32,
+    "source_baskets": 2363,
+    "target_baskets": 215,
+    "total_baskets": 14963,
+    "support": 0.002138608567800575,
+    "confidence": 0.013542107490478206,
+    "baseline_rate": 0.014368776314910112,
+    "lift": 0.9424676947908158,
+    "support_pct": 0.2138608567800575,
+    "confidence_pct": 1.3542107490478206,
+    "baseline_pct": 1.4368776314910112
+  }
+]

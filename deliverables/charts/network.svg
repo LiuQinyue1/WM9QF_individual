@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 806" role="img" aria-labelledby="net-title net-description" font-family="Segoe UI,Arial,sans-serif">
+  <title id="net-title">Products linked by above-baseline co-occurrence</title>
+  <desc id="net-description">Each arc is one pair. Dashed arcs have lift of at least 1.30. Thicker arcs mean more shared baskets. Circle size reflects the sum of all edge weights for that product in the full baseline graph.</desc>
+  <rect width="500" height="806" rx="12" fill="#f6f8ff"/>
+  <g fill="#425372" font-size="11" font-weight="700" letter-spacing="1">
+    <text x="14" y="18">ITEM</text><text x="236" y="18" text-anchor="end">DEGREE</text>
+    <text x="278" y="18">SHARED BASKETS</text>
+  </g>
+  
+  <path d="M260 39 C332.3 39 332.3 64 260 64"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.28" fill="none">
+    <title>citrus fruit and specialty chocolate · 21 baskets · lift 1.654</title>
+  </path>
+  
+  <path d="M260 123 C332.3 123 332.3 148 260 148"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.44" fill="none">
+    <title>beverages and sausage · 23 baskets · lift 1.537</title>
+  </path>
+  
+  <path d="M260 257 C332.3 257 332.3 282 260 282"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.68" fill="none">
+    <title>napkins and pastry · 26 baskets · lift 1.519</title>
+  </path>
+  
+  <path d="M260 173 C332.3 173 332.3 148 260 148"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="5.12" fill="none">
+    <title>curd and sausage · 44 baskets · lift 1.447</title>
+  </path>
+  
+  <path d="M260 316 C332.3 316 332.3 341 260 341"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.36" fill="none">
+    <title>bottled water and sugar · 22 baskets · lift 1.368</title>
+  </path>
+  
+  <path d="M260 375 C332.3 375 332.3 400 260 400"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.44" fill="none">
+    <title>canned beer and white bread · 23 baskets · lift 1.366</title>
+  </path>
+  
+  <path d="M260 425 C355.8 425 355.8 375 260 375"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="4.48" fill="none">
+    <title>brown bread and canned beer · 36 baskets · lift 1.363</title>
+  </path>
+  
+  <path d="M260 634 C332.3 634 332.3 659 260 659"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.28" fill="none">
+    <title>chewing gum and yogurt · 21 baskets · lift 1.359</title>
+  </path>
+  
+  <path d="M260 550 C355.8 550 355.8 500 260 500"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.52" fill="none">
+    <title>frankfurter and margarine · 24 baskets · lift 1.319</title>
+  </path>
+  
+  <path d="M260 693 C332.3 693 332.3 718 260 718"
+        stroke="#a13d00" stroke-dasharray="7 4" stroke-opacity="0.94" stroke-width="3.36" fill="none">
+    <title>processed cheese and rolls/buns · 22 baskets · lift 1.316</title>
+  </path>
+  
+  <path d="M260 450 C355.8 450 355.8 500 260 500"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.28" fill="none">
+    <title>beef and margarine · 21 baskets · lift 1.283</title>
+  </path>
+  
+  <path d="M260 450 C373.0 450 373.0 525 260 525"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.6" fill="none">
+    <title>beef and newspapers · 25 baskets · lift 1.265</title>
+  </path>
+  
+  <path d="M260 752 C332.3 752 332.3 777 260 777"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.76" fill="none">
+    <title>oil and soda · 27 baskets · lift 1.247</title>
+  </path>
+  
+  <path d="M260 575 C373.0 575 373.0 500 260 500"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.28" fill="none">
+    <title>butter and margarine · 21 baskets · lift 1.237</title>
+  </path>
+  
+  <path d="M260 64 C332.3 64 332.3 89 260 89"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.2" fill="none">
+    <title>specialty chocolate and tropical fruit · 20 baskets · lift 1.235</title>
+  </path>
+  
+  <path d="M260 600 C355.8 600 355.8 550 260 550"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.36" fill="none">
+    <title>coffee and frankfurter · 22 baskets · lift 1.232</title>
+  </path>
+  
+  <path d="M260 198 C355.8 198 355.8 148 260 148"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="4.08" fill="none">
+    <title>frozen vegetables and sausage · 31 baskets · lift 1.226</title>
+  </path>
+  
+  <path d="M260 223 C373.0 223 373.0 148 260 148"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="5.6" fill="none">
+    <title>bottled beer and sausage · 50 baskets · lift 1.222</title>
+  </path>
+  
+  <path d="M260 450 C332.3 450 332.3 425 260 425"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.44" fill="none">
+    <title>beef and brown bread · 23 baskets · lift 1.203</title>
+  </path>
+  
+  <path d="M260 425 C355.8 425 355.8 475 260 475"
+        stroke="#2855be"  stroke-opacity="0.94" stroke-width="3.6" fill="none">
+    <title>brown bread and pork · 25 baskets · lift 1.197</title>
+  </path>
+  
+  
+  <g transform="translate(0 39)" fill="#13294a" font-size="13">
+    <title>citrus fruit · weighted degree 1520</title>
+    <text x="14" y="4">citrus fruit</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1520</text>
+    <circle cx="260" r="6.46" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 64)" fill="#13294a" font-size="13">
+    <title>specialty chocolate · weighted degree 488</title>
+    <text x="14" y="4" textLength="158" lengthAdjust="spacingAndGlyphs">specialty chocolate</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">488</text>
+    <circle cx="260" r="4.96" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 89)" fill="#13294a" font-size="13">
+    <title>tropical fruit · weighted degree 2002</title>
+    <text x="14" y="4">tropical fruit</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">2002</text>
+    <circle cx="260" r="6.97" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 123)" fill="#13294a" font-size="13">
+    <title>beverages · weighted degree 488</title>
+    <text x="14" y="4">beverages</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">488</text>
+    <circle cx="260" r="4.96" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 148)" fill="#13294a" font-size="13">
+    <title>sausage · weighted degree 1918</title>
+    <text x="14" y="4">sausage</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1918</text>
+    <circle cx="260" r="6.89" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 173)" fill="#13294a" font-size="13">
+    <title>curd · weighted degree 1051</title>
+    <text x="14" y="4">curd</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1051</text>
+    <circle cx="260" r="5.88" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 198)" fill="#13294a" font-size="13">
+    <title>frozen vegetables · weighted degree 846</title>
+    <text x="14" y="4">frozen vegetables</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">846</text>
+    <circle cx="260" r="5.58" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 223)" fill="#13294a" font-size="13">
+    <title>bottled beer · weighted degree 1407</title>
+    <text x="14" y="4">bottled beer</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1407</text>
+    <circle cx="260" r="6.33" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 257)" fill="#13294a" font-size="13">
+    <title>napkins · weighted degree 671</title>
+    <text x="14" y="4">napkins</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">671</text>
+    <circle cx="260" r="5.3" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 282)" fill="#13294a" font-size="13">
+    <title>pastry · weighted degree 1529</title>
+    <text x="14" y="4">pastry</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1529</text>
+    <circle cx="260" r="6.47" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 316)" fill="#13294a" font-size="13">
+    <title>bottled water · weighted degree 1723</title>
+    <text x="14" y="4">bottled water</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1723</text>
+    <circle cx="260" r="6.68" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 341)" fill="#13294a" font-size="13">
+    <title>sugar · weighted degree 535</title>
+    <text x="14" y="4">sugar</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">535</text>
+    <circle cx="260" r="5.05" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 375)" fill="#13294a" font-size="13">
+    <title>canned beer · weighted degree 1423</title>
+    <text x="14" y="4">canned beer</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1423</text>
+    <circle cx="260" r="6.35" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 400)" fill="#13294a" font-size="13">
+    <title>white bread · weighted degree 744</title>
+    <text x="14" y="4">white bread</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">744</text>
+    <circle cx="260" r="5.42" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 425)" fill="#13294a" font-size="13">
+    <title>brown bread · weighted degree 1125</title>
+    <text x="14" y="4">brown bread</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1125</text>
+    <circle cx="260" r="5.98" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 450)" fill="#13294a" font-size="13">
+    <title>beef · weighted degree 997</title>
+    <text x="14" y="4">beef</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">997</text>
+    <circle cx="260" r="5.8" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 475)" fill="#13294a" font-size="13">
+    <title>pork · weighted degree 1104</title>
+    <text x="14" y="4">pork</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1104</text>
+    <circle cx="260" r="5.95" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 500)" fill="#13294a" font-size="13">
+    <title>margarine · weighted degree 967</title>
+    <text x="14" y="4">margarine</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">967</text>
+    <circle cx="260" r="5.76" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 525)" fill="#13294a" font-size="13">
+    <title>newspapers · weighted degree 1160</title>
+    <text x="14" y="4">newspapers</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1160</text>
+    <circle cx="260" r="6.02" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 550)" fill="#13294a" font-size="13">
+    <title>frankfurter · weighted degree 1240</title>
+    <text x="14" y="4">frankfurter</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1240</text>
+    <circle cx="260" r="6.13" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 575)" fill="#13294a" font-size="13">
+    <title>butter · weighted degree 1066</title>
+    <text x="14" y="4">butter</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">1066</text>
+    <circle cx="260" r="5.9" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 600)" fill="#13294a" font-size="13">
+    <title>coffee · weighted degree 923</title>
+    <text x="14" y="4">coffee</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">923</text>
+    <circle cx="260" r="5.7" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 634)" fill="#13294a" font-size="13">
+    <title>chewing gum · weighted degree 384</title>
+    <text x="14" y="4">chewing gum</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">384</text>
+    <circle cx="260" r="4.74" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 659)" fill="#13294a" font-size="13">
+    <title>yogurt · weighted degree 2551</title>
+    <text x="14" y="4">yogurt</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">2551</text>
+    <circle cx="260" r="7.48" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 693)" fill="#13294a" font-size="13">
+    <title>processed cheese · weighted degree 315</title>
+    <text x="14" y="4">processed cheese</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">315</text>
+    <circle cx="260" r="4.58" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 718)" fill="#13294a" font-size="13">
+    <title>rolls/buns · weighted degree 3174</title>
+    <text x="14" y="4">rolls/buns</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">3174</text>
+    <circle cx="260" r="8.0" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 752)" fill="#13294a" font-size="13">
+    <title>oil · weighted degree 457</title>
+    <text x="14" y="4">oil</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">457</text>
+    <circle cx="260" r="4.9" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+  <g transform="translate(0 777)" fill="#13294a" font-size="13">
+    <title>soda · weighted degree 2784</title>
+    <text x="14" y="4">soda</text>
+    <text x="236" y="4" text-anchor="end" fill="#425372">2784</text>
+    <circle cx="260" r="7.68" fill="#152f67" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  
+</svg>

@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}Workspace{% endblock %} · BasketLab</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=studio2">
+  <link rel="stylesheet" href="{% static 'css/help.css' %}?v=studio2">
+  <script src="{% static 'js/app.js' %}?v=studio2" defer></script>
+  {% if recommendation_form %}
+  <link rel="stylesheet" href="{% static 'css/recommendation.css' %}?v=1">
+  <script src="{% static 'js/recommendation.js' %}?v=1" defer></script>
+  {% endif %}
+  {% if user.is_authenticated %}<script src="{% static 'js/session.js' %}?v=1" defer
+    data-status="{% url 'session_status' %}" data-login="{% url 'login' %}"
+    data-page="{{ request.session.basket_page }}" ></script>{% endif %}
+</head>
+<body class="{% if user.is_authenticated %}workspace{% else %}guest{% endif %}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  {% if user.is_authenticated %}
+  <header class="rail">
+    <div class="rail-top">
+      {% if perms.database.view_basketitem %}<a class="home" href="{% url 'analytics' %}">{% include "partials/brand.html" %}</a>{% else %}{% include "partials/brand.html" %}{% endif %}
+      <button type="button" class="menu-toggle" aria-expanded="true" aria-controls="rail-menu" hidden>{% include "partials/icon.html" with icon="menu" %}Menu</button>
+    </div>
+    <div class="rail-menu" id="rail-menu">
+      {% with page=request.resolver_match.url_name %}
+      <nav aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        {% if perms.database.view_basketitem %}
+        <a class="nav-link" href="{% url 'analytics' %}"{% if page == 'analytics' %} aria-current="page"{% endif %}>{% include "partials/icon.html" with icon="overview" %}Overview</a>
+        <a class="nav-link" href="{% url 'records' %}"{% if page == 'records' %} aria-current="page"{% elif page == 'record_add' or page == 'record_edit' or page == 'record_delete' %} aria-current="location"{% endif %}>{% include "partials/icon.html" with icon="records" %}Records</a>
+        {% endif %}
+        {% if perms.database.import_basketitem %}
+        <a class="nav-link" href="{% url 'imports' %}"{% if page == 'imports' %} aria-current="page"{% endif %}>{% include "partials/icon.html" with icon="upload" %}Import data</a>
+        {% endif %}
+        {% if perms.database.view_basketitem %}
+        <a class="nav-link" href="{% url 'queries' %}"{% if page == 'queries' %} aria-current="page"{% endif %}>{% include "partials/icon.html" with icon="sql" %}SQL explorer</a>
+        {% endif %}
+      </nav>
+      {% if perms.database.view_basketitem %}
+      <nav class="analysis-nav" aria-label="Analysis sections">
+        <p class="nav-label">Explore</p>
+        {% if page != 'analytics' or analysis.summary.records %}
+        <a class="nav-link" href="{% if page != 'analytics' %}{% url 'analytics' %}{% endif %}#sizes">{% include "partials/icon.html" with icon="bars" %}Basket sizes</a>
+        <a class="nav-link" href="{% if page != 'analytics' %}{% url 'analytics' %}{% endif %}#members">{% include "partials/icon.html" with icon="members" %}Member activity</a>
+        {% endif %}
+        <a class="nav-link" href="{% if page != 'analytics' %}{% url 'analytics' %}{% endif %}#relationships">{% include "partials/icon.html" with icon="link" %}Item relationships</a>
+        {% if page != 'analytics' or results_ready and not graph_info.error %}<a class="nav-link" href="{% if page != 'analytics' %}{% url 'analytics' %}{% endif %}#network">{% include "partials/icon.html" with icon="network" %}Product network</a>{% endif %}
+      </nav>
+      {% endif %}
+      {% endwith %}
+      <div class="account">
+        <div class="user"><span aria-hidden="true" class="avatar">{{ user.get_username|slice:":1"|upper }}</span>
+          <div><strong>{{ user.get_username }}</strong><span>{% if user.is_superuser %}Administrator{% elif perms.database.change_basketitem %}Editor{% elif perms.database.import_basketitem %}Data import{% else %}Viewer{% endif %}</span></div>
+        </div>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button class="sign-out" type="submit">{% include "partials/icon.html" with icon="out" %}Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+  <main id="main-content" tabindex="-1">
+    {% if temporary_demo and user.is_authenticated %}
+      <p class="notice" role="note">Temporary demo · Changes expire when you stop the server.</p>
+    {% endif %}
+    {% if messages %}
+    <ul class="message-list" aria-label="Notifications" aria-live="polite">
+      {% for message in messages %}<li class="message{% if message.tags %} message-{{ message.tags }}{% endif %}">{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+    {% if user.is_authenticated %}<footer class="site-footer"><span>BasketLab · Supermarket analytics</span><a href="#main-content">Back to top {% include "partials/icon.html" with icon="up" %}</a></footer>{% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{% if form.errors %}Check query · {% endif %}SQL explorer{% endblock %}
+{% block content %}
+<div class="page-header"><div><h1>SQL explorer</h1><p class="page-subtitle">Run a named query and inspect the SQL, parameters and returned rows.</p></div></div>
+<section class="panel" aria-labelledby="query-title">
+  <div class="row-title">
+    <h2 id="query-title">Choose a query</h2>
+    {% include "partials/help.html" with key="query-filters" label="Query filters" tip="For example, filtering for milk selects baskets containing milk. Other items in those baskets can still appear in the report." only %}
+  </div>
+  <p class="panel-description">Select a report and an optional limit of 1 to 2,000 rows. The remaining filters are optional.</p>
+  <form class="filter-form query-form" method="get" action="{% url 'queries' %}">
+    {{ form.non_field_errors }}
+    <div class="query-name">{{ form.query_name.as_field_group }}</div>
+    <div>{{ form.limit.as_field_group }}</div>
+    {% for field in form.visible_fields %}{% if field.name != 'query_name' and field.name != 'limit' %}
+      <div class="query-field">{{ field.as_field_group }}</div>
+    {% endif %}{% endfor %}
+    <div class="form-actions"><button class="button" type="submit">Run query</button><a class="button button-quiet" href="{% url 'queries' %}">Reset</a></div>
+  </form>
+  <p class="form-help">Item filters select whole baskets. Results may be limited for display; the page indicates when additional rows exist.</p>
+</section>
+{% if result %}
+<section class="panel" aria-labelledby="sql-title">
+  <div class="panel-heading">
+    <div class="row-title">
+      <h2 id="sql-title">{{ result.name }}</h2>
+      {% include "partials/help.html" with key="query-results" label="Reading query results" tip="Expand the SQL template to see how the report was built. The bound parameters list the values used for the placeholders in the query." only %}
+    </div>
+    <span class="badge">{{ result.rows|length }} rows shown</span>
+  </div>
+  <details><summary>SQL template and bound parameters</summary>
+  <pre class="code-block" tabindex="0" role="region" aria-label="SQL statement"><code>{{ result.sql }}</code></pre>
+  <h3>Bound parameters</h3>
+  <p class="query-parameters"><code>{{ result.parameters }}</code></p></details>
+  {% if result.truncated %}<p class="notice notice-warning">More rows match this query. Only the configured display limit is shown.</p>{% endif %}
+  <div class="table-wrap" role="region" aria-label="SQL query results" tabindex="0">
+    <table class="data-table">
+      <caption>Query results</caption>
+      <thead><tr>{% for column in result.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in result.rows %}<tr>{% for cell in row %}<td>{{ cell|default_if_none:"—" }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="{{ result.columns|length|default:1 }}">The query returned no rows.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

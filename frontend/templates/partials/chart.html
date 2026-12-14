@@ -1,0 +1,3 @@
+<figure class="chart">
+  <div class="graphic-frame"><img class="chart-image" src="{% url 'chart' kind %}{% if filter_query %}?{{ filter_query }}{% endif %}{% if chart_version %}{% if filter_query %}&amp;{% else %}?{% endif %}version={{ chart_version }}{% endif %}" alt="{{ alt }}" width="800" height="{{ chart_height|default:420 }}"></div>
+</figure>

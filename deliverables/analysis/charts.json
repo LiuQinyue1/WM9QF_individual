@@ -1,0 +1,59 @@
+{
+  "python": "3.14.5",
+  "platform": "Windows",
+  "django": "5.2.20",
+  "source_sha256": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd",
+  "scope": "All records, preserve repeated observations, day-month-year",
+  "summary": {
+    "records": 38765,
+    "members": 3898,
+    "items": 167,
+    "baskets": 14963
+  },
+  "method": "Each timed run produces overview statistics and the same five charts sequentially. Independent recomputes statistics per image. Reused prepares images once and reads them from the local cache. Both use current code. Django's cache is cleared before each run. OS caches are not reset.",
+  "excluded": "Import, graph, HTTP, templates, browser layout and concurrency",
+  "all_summaries_and_svg_bytes_equal": true,
+  "svg_bytes": {
+    "items": 5038,
+    "trend": 6752,
+    "sizes": 5273,
+    "ecdf": 3708,
+    "members": 9063
+  },
+  "trials": [
+    {
+      "order": [
+        "independent",
+        "reused"
+      ],
+      "seconds": {
+        "independent": 2.45834,
+        "reused": 0.369974
+      }
+    },
+    {
+      "order": [
+        "reused",
+        "independent"
+      ],
+      "seconds": {
+        "reused": 0.327081,
+        "independent": 2.171619
+      }
+    },
+    {
+      "order": [
+        "independent",
+        "reused"
+      ],
+      "seconds": {
+        "independent": 2.135427,
+        "reused": 0.425164
+      }
+    }
+  ],
+  "median_seconds": {
+    "independent": 2.171619,
+    "reused": 0.369974
+  }
+}

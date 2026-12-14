@@ -1,0 +1,86 @@
+{
+  "filters": {},
+  "query": {
+    "item": "Whole Milk",
+    "top_k": 5,
+    "min_shared_baskets": 20,
+    "rank_by": "count"
+  },
+  "normalised_item": "whole milk",
+  "graph": {
+    "nodes": 167,
+    "edges": 6260
+  },
+  "results": [
+    {
+      "item": "other vegetables",
+      "cooccurrence": 222,
+      "source_baskets": 2363,
+      "target_baskets": 1827,
+      "total_baskets": 14963,
+      "support": 0.014836596939116486,
+      "confidence": 0.09394837071519255,
+      "baseline_rate": 0.12210118291786407,
+      "lift": 0.7694304712706219,
+      "support_pct": 1.4836596939116486,
+      "confidence_pct": 9.394837071519255,
+      "baseline_pct": 12.210118291786406
+    },
+    {
+      "item": "rolls/buns",
+      "cooccurrence": 209,
+      "source_baskets": 2363,
+      "target_baskets": 1646,
+      "total_baskets": 14963,
+      "support": 0.013967787208447505,
+      "confidence": 0.08844688954718578,
+      "baseline_rate": 0.11000467820624206,
+      "lift": 0.8040284376030017,
+      "support_pct": 1.3967787208447504,
+      "confidence_pct": 8.844688954718578,
+      "baseline_pct": 11.000467820624205
+    },
+    {
+      "item": "soda",
+      "cooccurrence": 174,
+      "source_baskets": 2363,
+      "target_baskets": 1453,
+      "total_baskets": 14963,
+      "support": 0.011628684087415625,
+      "confidence": 0.07363520947947524,
+      "baseline_rate": 0.09710619528169484,
+      "lift": 0.7582956912879477,
+      "support_pct": 1.1628684087415626,
+      "confidence_pct": 7.363520947947524,
+      "baseline_pct": 9.710619528169484
+    },
+    {
+      "item": "yogurt",
+      "cooccurrence": 167,
+      "source_baskets": 2363,
+      "target_baskets": 1285,
+      "total_baskets": 14963,
+      "support": 0.011160863463209249,
+      "confidence": 0.07067287346593314,
+      "baseline_rate": 0.08587850030074183,
+      "lift": 0.8229402378760758,
+      "support_pct": 1.116086346320925,
+      "confidence_pct": 7.0672873465933135,
+      "baseline_pct": 8.587850030074183
+    },
+    {
+      "item": "sausage",
+      "cooccurrence": 134,
+      "source_baskets": 2363,
+      "target_baskets": 903,
+      "total_baskets": 14963,
+      "support": 0.008955423377664907,
+      "confidence": 0.05670757511637749,
+      "baseline_rate": 0.06034886052262247,
+      "lift": 0.9396627314134621,
+      "support_pct": 0.8955423377664907,
+      "confidence_pct": 5.670757511637749,
+      "baseline_pct": 6.034886052262247
+    }
+  ]
+}

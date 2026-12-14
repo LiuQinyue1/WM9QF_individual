@@ -1,0 +1,1 @@
+PASS  A: admin analytics 200. B: old session 302 to login, ping 401, fresh admin login 200. Two launches, revocation and login events verified. Temporary storage removed.

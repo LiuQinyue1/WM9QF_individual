@@ -1,0 +1,958 @@
+{
+  "All baskets": {
+    "overview": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT COUNT(DISTINCT member_number) AS member_count,\n       COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT item_id) AS item_count,\n       COUNT(*) AS record_count,\n       MIN(transaction_date) AS first_date,\n       MAX(transaction_date) AS last_date\nFROM selected_rows\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "member_count",
+        "basket_count",
+        "item_count",
+        "record_count",
+        "first_date",
+        "last_date"
+      ],
+      "rows": [
+        [
+          3898,
+          14963,
+          167,
+          38765,
+          "2014-01-01",
+          "2015-12-30"
+        ]
+      ],
+      "truncated": false
+    },
+    "item_frequency": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT item_description, COUNT(*) AS observation_count,\n       COUNT(DISTINCT transaction_id) AS basket_count\nFROM selected_rows\nGROUP BY item_id, item_description\nORDER BY observation_count DESC, item_description ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "item_description",
+        "observation_count",
+        "basket_count"
+      ],
+      "rows": [
+        [
+          "whole milk",
+          2502,
+          2363
+        ],
+        [
+          "other vegetables",
+          1898,
+          1827
+        ],
+        [
+          "rolls/buns",
+          1716,
+          1646
+        ],
+        [
+          "soda",
+          1514,
+          1453
+        ],
+        [
+          "yogurt",
+          1334,
+          1285
+        ],
+        [
+          "root vegetables",
+          1071,
+          1041
+        ],
+        [
+          "tropical fruit",
+          1032,
+          1014
+        ],
+        [
+          "bottled water",
+          933,
+          908
+        ],
+        [
+          "sausage",
+          924,
+          903
+        ],
+        [
+          "citrus fruit",
+          812,
+          795
+        ]
+      ],
+      "truncated": true
+    },
+    "member_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT member_number, COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(*) AS observation_count, COUNT(DISTINCT item_id) AS distinct_item_count\nFROM selected_rows\nGROUP BY member_number\nORDER BY basket_count DESC, observation_count DESC, member_number ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "member_number",
+        "basket_count",
+        "observation_count",
+        "distinct_item_count"
+      ],
+      "rows": [
+        [
+          "3737",
+          11,
+          33,
+          24
+        ],
+        [
+          "2271",
+          11,
+          31,
+          19
+        ],
+        [
+          "1379",
+          11,
+          28,
+          26
+        ],
+        [
+          "4338",
+          11,
+          28,
+          22
+        ],
+        [
+          "2193",
+          11,
+          27,
+          21
+        ],
+        [
+          "3180",
+          10,
+          36,
+          24
+        ],
+        [
+          "2625",
+          10,
+          31,
+          21
+        ],
+        [
+          "3915",
+          10,
+          31,
+          22
+        ],
+        [
+          "3872",
+          10,
+          30,
+          21
+        ],
+        [
+          "2394",
+          10,
+          29,
+          21
+        ]
+      ],
+      "truncated": true
+    },
+    "daily_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT transaction_date, COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT member_number) AS member_count, COUNT(*) AS observation_count\nFROM selected_rows\nGROUP BY transaction_date\nORDER BY transaction_date ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "transaction_date",
+        "basket_count",
+        "member_count",
+        "observation_count"
+      ],
+      "rows": [
+        [
+          "2014-01-01",
+          21,
+          21,
+          48
+        ],
+        [
+          "2014-01-02",
+          25,
+          25,
+          55
+        ],
+        [
+          "2014-01-03",
+          21,
+          21,
+          46
+        ],
+        [
+          "2014-01-04",
+          17,
+          17,
+          39
+        ],
+        [
+          "2014-01-05",
+          24,
+          24,
+          59
+        ],
+        [
+          "2014-01-06",
+          23,
+          23,
+          60
+        ],
+        [
+          "2014-01-07",
+          27,
+          27,
+          68
+        ],
+        [
+          "2014-01-08",
+          22,
+          22,
+          49
+        ],
+        [
+          "2014-01-09",
+          21,
+          21,
+          45
+        ],
+        [
+          "2014-01-10",
+          12,
+          12,
+          26
+        ]
+      ],
+      "truncated": true
+    },
+    "monthly_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT strftime('%%Y-%%m', transaction_date) AS month,\n       COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT member_number) AS member_count, COUNT(*) AS observation_count\nFROM selected_rows\nGROUP BY month\nORDER BY month ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "month",
+        "basket_count",
+        "member_count",
+        "observation_count"
+      ],
+      "rows": [
+        [
+          "2014-01",
+          665,
+          612,
+          1527
+        ],
+        [
+          "2014-02",
+          623,
+          589,
+          1437
+        ],
+        [
+          "2014-03",
+          608,
+          573,
+          1411
+        ],
+        [
+          "2014-04",
+          678,
+          632,
+          1561
+        ],
+        [
+          "2014-05",
+          711,
+          660,
+          1615
+        ],
+        [
+          "2014-06",
+          674,
+          613,
+          1570
+        ],
+        [
+          "2014-07",
+          680,
+          628,
+          1576
+        ],
+        [
+          "2014-08",
+          690,
+          637,
+          1575
+        ],
+        [
+          "2014-09",
+          651,
+          602,
+          1472
+        ],
+        [
+          "2014-10",
+          697,
+          639,
+          1591
+        ]
+      ],
+      "truncated": true
+    },
+    "common_pairs": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n),\nbasket_items_once AS (\n    SELECT DISTINCT transaction_id, item_description FROM selected_rows\n)\nSELECT a.item_description AS item_a, b.item_description AS item_b, COUNT(*) AS baskets\nFROM basket_items_once AS a\nINNER JOIN basket_items_once AS b\n    ON a.transaction_id = b.transaction_id AND a.item_description < b.item_description\nGROUP BY a.item_description, b.item_description\nORDER BY baskets DESC, item_a ASC, item_b ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "item_a",
+        "item_b",
+        "baskets"
+      ],
+      "rows": [
+        [
+          "other vegetables",
+          "whole milk",
+          222
+        ],
+        [
+          "rolls/buns",
+          "whole milk",
+          209
+        ],
+        [
+          "soda",
+          "whole milk",
+          174
+        ],
+        [
+          "whole milk",
+          "yogurt",
+          167
+        ],
+        [
+          "other vegetables",
+          "rolls/buns",
+          158
+        ],
+        [
+          "other vegetables",
+          "soda",
+          145
+        ],
+        [
+          "sausage",
+          "whole milk",
+          134
+        ],
+        [
+          "tropical fruit",
+          "whole milk",
+          123
+        ],
+        [
+          "other vegetables",
+          "yogurt",
+          121
+        ],
+        [
+          "rolls/buns",
+          "soda",
+          121
+        ]
+      ],
+      "truncated": true
+    },
+    "basket_sizes": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT transaction_id, member_number, transaction_date,\n       COUNT(*) AS observation_count, COUNT(DISTINCT item_id) AS distinct_item_count\nFROM selected_rows\nGROUP BY transaction_id, member_number, transaction_date\nORDER BY transaction_date ASC, member_number ASC, transaction_id ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "transaction_id",
+        "member_number",
+        "transaction_date",
+        "observation_count",
+        "distinct_item_count"
+      ],
+      "rows": [
+        [
+          915,
+          "1249",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          1386,
+          "1381",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          1599,
+          "1440",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          2428,
+          "1659",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          2911,
+          "1789",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          3428,
+          "1922",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          4556,
+          "2226",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          4609,
+          "2237",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          5033,
+          "2351",
+          "2014-01-01",
+          2,
+          2
+        ],
+        [
+          5735,
+          "2542",
+          "2014-01-01",
+          2,
+          2
+        ]
+      ],
+      "truncated": true
+    },
+    "filtered_records": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE 1 = 1\n)\nSELECT record_id, member_number, transaction_date, item_description, source_row, version\nFROM selected_rows\nORDER BY transaction_date ASC, member_number ASC, record_id ASC\nLIMIT %s",
+      "parameters": [
+        11
+      ],
+      "columns": [
+        "record_id",
+        "member_number",
+        "transaction_date",
+        "item_description",
+        "source_row",
+        "version"
+      ],
+      "rows": [
+        [
+          10066,
+          "1249",
+          "2014-01-01",
+          "citrus fruit",
+          10067,
+          1
+        ],
+        [
+          26215,
+          "1249",
+          "2014-01-01",
+          "coffee",
+          26216,
+          1
+        ],
+        [
+          15339,
+          "1381",
+          "2014-01-01",
+          "curd",
+          15340,
+          1
+        ],
+        [
+          31488,
+          "1381",
+          "2014-01-01",
+          "soda",
+          31489,
+          1
+        ],
+        [
+          11135,
+          "1440",
+          "2014-01-01",
+          "other vegetables",
+          11136,
+          1
+        ],
+        [
+          27284,
+          "1440",
+          "2014-01-01",
+          "yogurt",
+          27285,
+          1
+        ],
+        [
+          15536,
+          "1659",
+          "2014-01-01",
+          "specialty chocolate",
+          15537,
+          1
+        ],
+        [
+          31685,
+          "1659",
+          "2014-01-01",
+          "frozen vegetables",
+          31686,
+          1
+        ],
+        [
+          12745,
+          "1789",
+          "2014-01-01",
+          "hamburger meat",
+          12746,
+          1
+        ],
+        [
+          28894,
+          "1789",
+          "2014-01-01",
+          "candles",
+          28895,
+          1
+        ]
+      ],
+      "truncated": true
+    }
+  },
+  "Member 1808": {
+    "overview": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT COUNT(DISTINCT member_number) AS member_count,\n       COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT item_id) AS item_count,\n       COUNT(*) AS record_count,\n       MIN(transaction_date) AS first_date,\n       MAX(transaction_date) AS last_date\nFROM selected_rows\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "member_count",
+        "basket_count",
+        "item_count",
+        "record_count",
+        "first_date",
+        "last_date"
+      ],
+      "rows": [
+        [
+          1,
+          4,
+          10,
+          10,
+          "2014-11-29",
+          "2015-07-21"
+        ]
+      ],
+      "truncated": false
+    },
+    "item_frequency": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT item_description, COUNT(*) AS observation_count,\n       COUNT(DISTINCT transaction_id) AS basket_count\nFROM selected_rows\nGROUP BY item_id, item_description\nORDER BY observation_count DESC, item_description ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "item_description",
+        "observation_count",
+        "basket_count"
+      ],
+      "rows": [
+        [
+          "candy",
+          1,
+          1
+        ],
+        [
+          "citrus fruit",
+          1,
+          1
+        ],
+        [
+          "long life bakery product",
+          1,
+          1
+        ],
+        [
+          "meat",
+          1,
+          1
+        ],
+        [
+          "napkins",
+          1,
+          1
+        ],
+        [
+          "rolls/buns",
+          1,
+          1
+        ],
+        [
+          "semi-finished bread",
+          1,
+          1
+        ],
+        [
+          "sugar",
+          1,
+          1
+        ],
+        [
+          "tropical fruit",
+          1,
+          1
+        ],
+        [
+          "whole milk",
+          1,
+          1
+        ]
+      ],
+      "truncated": false
+    },
+    "member_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT member_number, COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(*) AS observation_count, COUNT(DISTINCT item_id) AS distinct_item_count\nFROM selected_rows\nGROUP BY member_number\nORDER BY basket_count DESC, observation_count DESC, member_number ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "member_number",
+        "basket_count",
+        "observation_count",
+        "distinct_item_count"
+      ],
+      "rows": [
+        [
+          "1808",
+          4,
+          10,
+          10
+        ]
+      ],
+      "truncated": false
+    },
+    "daily_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT transaction_date, COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT member_number) AS member_count, COUNT(*) AS observation_count\nFROM selected_rows\nGROUP BY transaction_date\nORDER BY transaction_date ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "transaction_date",
+        "basket_count",
+        "member_count",
+        "observation_count"
+      ],
+      "rows": [
+        [
+          "2014-11-29",
+          1,
+          1,
+          2
+        ],
+        [
+          "2014-12-15",
+          1,
+          1,
+          3
+        ],
+        [
+          "2015-02-04",
+          1,
+          1,
+          2
+        ],
+        [
+          "2015-07-21",
+          1,
+          1,
+          3
+        ]
+      ],
+      "truncated": false
+    },
+    "monthly_activity": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT strftime('%%Y-%%m', transaction_date) AS month,\n       COUNT(DISTINCT transaction_id) AS basket_count,\n       COUNT(DISTINCT member_number) AS member_count, COUNT(*) AS observation_count\nFROM selected_rows\nGROUP BY month\nORDER BY month ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "month",
+        "basket_count",
+        "member_count",
+        "observation_count"
+      ],
+      "rows": [
+        [
+          "2014-11",
+          1,
+          1,
+          2
+        ],
+        [
+          "2014-12",
+          1,
+          1,
+          3
+        ],
+        [
+          "2015-02",
+          1,
+          1,
+          2
+        ],
+        [
+          "2015-07",
+          1,
+          1,
+          3
+        ]
+      ],
+      "truncated": false
+    },
+    "common_pairs": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n),\nbasket_items_once AS (\n    SELECT DISTINCT transaction_id, item_description FROM selected_rows\n)\nSELECT a.item_description AS item_a, b.item_description AS item_b, COUNT(*) AS baskets\nFROM basket_items_once AS a\nINNER JOIN basket_items_once AS b\n    ON a.transaction_id = b.transaction_id AND a.item_description < b.item_description\nGROUP BY a.item_description, b.item_description\nORDER BY baskets DESC, item_a ASC, item_b ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "item_a",
+        "item_b",
+        "baskets"
+      ],
+      "rows": [
+        [
+          "candy",
+          "rolls/buns",
+          1
+        ],
+        [
+          "candy",
+          "tropical fruit",
+          1
+        ],
+        [
+          "citrus fruit",
+          "napkins",
+          1
+        ],
+        [
+          "citrus fruit",
+          "sugar",
+          1
+        ],
+        [
+          "long life bakery product",
+          "semi-finished bread",
+          1
+        ],
+        [
+          "meat",
+          "whole milk",
+          1
+        ],
+        [
+          "napkins",
+          "sugar",
+          1
+        ],
+        [
+          "rolls/buns",
+          "tropical fruit",
+          1
+        ]
+      ],
+      "truncated": false
+    },
+    "basket_sizes": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT transaction_id, member_number, transaction_date,\n       COUNT(*) AS observation_count, COUNT(DISTINCT item_id) AS distinct_item_count\nFROM selected_rows\nGROUP BY transaction_id, member_number, transaction_date\nORDER BY transaction_date ASC, member_number ASC, transaction_id ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "transaction_id",
+        "member_number",
+        "transaction_date",
+        "observation_count",
+        "distinct_item_count"
+      ],
+      "rows": [
+        [
+          2985,
+          "1808",
+          "2014-11-29",
+          2,
+          2
+        ],
+        [
+          2986,
+          "1808",
+          "2014-12-15",
+          3,
+          3
+        ],
+        [
+          2987,
+          "1808",
+          "2015-02-04",
+          2,
+          2
+        ],
+        [
+          2988,
+          "1808",
+          "2015-07-21",
+          3,
+          3
+        ]
+      ],
+      "truncated": false
+    },
+    "filtered_records": {
+      "sql": "WITH selected_rows AS (\n    SELECT bi.id AS record_id, bi.transaction_id, bi.item_id,\n           m.member_number, t.date AS transaction_date,\n           i.name AS item_description, bi.source_row, bi.version\n    FROM basket_items AS bi\n    INNER JOIN transactions AS t ON t.id = bi.transaction_id\n    INNER JOIN members AS m ON m.member_number = t.member_number\n    INNER JOIN items AS i ON i.id = bi.item_id\n    WHERE t.member_number = %s\n)\nSELECT record_id, member_number, transaction_date, item_description, source_row, version\nFROM selected_rows\nORDER BY transaction_date ASC, member_number ASC, record_id ASC\nLIMIT %s",
+      "parameters": [
+        "1808",
+        11
+      ],
+      "columns": [
+        "record_id",
+        "member_number",
+        "transaction_date",
+        "item_description",
+        "source_row",
+        "version"
+      ],
+      "rows": [
+        [
+          9091,
+          "1808",
+          "2014-11-29",
+          "meat",
+          9092,
+          1
+        ],
+        [
+          25240,
+          "1808",
+          "2014-11-29",
+          "whole milk",
+          25241,
+          1
+        ],
+        [
+          11489,
+          "1808",
+          "2014-12-15",
+          "sugar",
+          11490,
+          1
+        ],
+        [
+          27638,
+          "1808",
+          "2014-12-15",
+          "citrus fruit",
+          27639,
+          1
+        ],
+        [
+          38732,
+          "1808",
+          "2014-12-15",
+          "napkins",
+          38733,
+          1
+        ],
+        [
+          4356,
+          "1808",
+          "2015-02-04",
+          "long life bakery product",
+          4357,
+          1
+        ],
+        [
+          20505,
+          "1808",
+          "2015-02-04",
+          "semi-finished bread",
+          20506,
+          1
+        ],
+        [
+          1,
+          "1808",
+          "2015-07-21",
+          "tropical fruit",
+          2,
+          1
+        ],
+        [
+          16150,
+          "1808",
+          "2015-07-21",
+          "rolls/buns",
+          16151,
+          1
+        ],
+        [
+          36089,
+          "1808",
+          "2015-07-21",
+          "candy",
+          36090,
+          1
+        ]
+      ],
+      "truncated": false
+    }
+  }
+}

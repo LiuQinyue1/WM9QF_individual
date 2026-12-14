@@ -1,0 +1,37 @@
+.item-picker { position: relative; display: block; }
+.item-options {
+    position: absolute;
+    z-index: 40;
+    inset-inline-start: 0;
+    top: calc(100% + .4rem);
+    width: max(100%, min(22rem, 74vw));
+    max-height: min(18rem, 40vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    border: 1px solid var(--field);
+    border-radius: .55rem;
+    box-shadow: 0 .4rem 1.2rem rgb(20 36 82 / 14%);
+}
+.item-options [role="option"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem .8rem;
+    cursor: pointer;
+}
+.item-options [role="option"] > span {
+    color: var(--muted);
+    white-space: nowrap;
+    font-size: .84rem;
+    font-variant-numeric: tabular-nums;
+}
+.item-options [role="option"]:hover { background: var(--tint); }
+.item-options [aria-selected="true"] {
+    background: var(--tint);
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+}
+.item-matches { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; padding: .5rem 0 0; list-style: none; }
+.item-matches a { display: inline-block; padding-block: .2rem; }

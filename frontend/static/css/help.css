@@ -1,0 +1,56 @@
+.help-wrap {
+    display: inline-block;
+    max-inline-size: 100%;
+    margin-inline-start: .25rem;
+    vertical-align: middle;
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: start;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.help-trigger {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: max(26px, 1.625rem);
+    min-block-size: max(26px, 1.625rem);
+    margin: 0;
+    padding: 0 .18rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    color: #2b49be;
+    background: #fff;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.15;
+    vertical-align: middle;
+}
+.help-trigger:hover, .help-trigger:focus-visible { background: #edf1ff; }
+.help-trigger[aria-expanded="true"] { background: #2b49be; border-color: #2b49be; color: #fff; }
+
+/* The transparent padding bridges the gap to the button for slow pointer movement. */
+.help-tip {
+    position: fixed;
+    z-index: 90;
+    width: 22rem;
+    padding-top: 8px;
+    color: #fff;
+}
+.help-tip.above { padding-top: 0; padding-bottom: 8px; }
+.help-text {
+    display: block;
+    padding: .8rem 1rem;
+    border: 1px solid #33446b;
+    border-radius: .72rem;
+    background: #172545;
+    box-shadow: 0 5px 20px rgb(20 36 82 / 18%);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.help-note { display: block; color: var(--muted); font-size: .87rem; }
+@media print {
+    .help-wrap { display: none; }
+}

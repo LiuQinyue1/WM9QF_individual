@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{% if form.errors %}Check details · {% endif %}Delete record{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Delete this record?</h1>
+    <p class="page-subtitle">This removes one retained observation and updates the related analysis.
+      {% include "partials/help.html" with key="delete-record" label="Checking the record" tip="If several rows have the same member, date and item, check the record ID to make sure you delete the right one." only %}
+    </p>
+  </div>
+</div>
+<div class="panel form-panel">
+  <dl class="detail-list">
+    <div><dt>Record ID</dt><dd>{{ record.record_id }}</dd></div>
+    <div><dt>Member</dt><dd>{{ record.member_number }}</dd></div>
+    <div><dt>Date</dt><dd>{{ record.transaction_date|date:"Y-m-d" }}</dd></div>
+    <div><dt>Item</dt><dd>{{ record.item_description }}</dd></div>
+  </dl>
+  <p class="notice notice-warning">This action cannot be undone from this page. Other records in the same basket are retained.</p>
+  <form class="form-stack" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">{% if perms.database.delete_basketitem %}<button class="button button-danger" type="submit" data-busy-label="Deleting record…">Delete record</button>{% endif %}{% if perms.database.view_basketitem %}<a class="button button-secondary" href="{% url 'records' %}">Cancel</a>{% endif %}</div>
+  </form>
+</div>
+{% endblock %}

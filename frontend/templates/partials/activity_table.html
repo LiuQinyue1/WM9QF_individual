@@ -1,0 +1,4 @@
+{% include "partials/table_start.html" with name="Basket activity by "|add:title %}
+  <thead><tr><th scope="col">{{ title|capfirst }}</th><th scope="col">Records</th><th scope="col">Baskets</th><th scope="col">Members</th><th scope="col">Items</th></tr></thead>
+  <tbody>{% for row in periods %}<tr><th scope="row">{% firstof row.label row.month %}</th><td>{{ row.records }}</td><td>{{ row.baskets }}</td><td>{{ row.members }}</td><td>{{ row.items }}</td></tr>{% endfor %}</tbody>
+</table></div>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title|default:"Request could not be completed" }}{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <p class="eyebrow">Request status</p>
+  <h1>{{ title|default:"Request could not be completed" }}</h1>
+  <p>{{ message|default:"Please check the request and try again." }}</p>
+  <div class="actions">{% if perms.database.view_basketitem %}<a class="button" href="{% url 'analytics' %}">Back to overview</a><a class="button button-secondary" href="{% url 'records' %}">View records</a>{% elif not user.is_authenticated %}<a class="button" href="{% url 'login' %}">Sign in</a>{% endif %}</div>
+</section>
+{% endblock %}

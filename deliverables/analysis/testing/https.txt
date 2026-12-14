@@ -1,0 +1,18 @@
+TLSv1.3 localhost GET /static/css/app.css 200
+TLSv1.3 127.0.0.1 GET /accounts/login/ 200
+TLSv1.3 127.0.0.1 POST /accounts/login/ 403
+TLSv1.3 127.0.0.1 POST /accounts/login/ 200
+TLSv1.3 127.0.0.1 GET /analytics/ 302
+TLSv1.3 127.0.0.1 POST /accounts/login/ 302
+TLSv1.3 127.0.0.1 GET /analytics/ 200
+TLSv1.3 127.0.0.1 GET /accounts/session/ 200
+TLSv1.3 127.0.0.1 GET /records/ 200
+TLSv1.3 127.0.0.1 GET /accounts/session/ 401
+TLSv1.3 127.0.0.1 GET /analytics/ 302
+TLSv1.3 127.0.0.1 GET /accounts/login/ 200
+TLSv1.3 127.0.0.1 POST /accounts/login/ 302
+TLSv1.3 127.0.0.1 GET /analytics/ 200
+TLSv1.3 127.0.0.1 GET /accounts/session/ 200
+TLSv1.3 127.0.0.1 POST /accounts/logout/ 302
+TLSv1.3 127.0.0.1 GET /accounts/session/ 401
+ALL PASS: verified TLS, hostname, CSRF, login, assets, records, revocation, re-login, logout. Test files removed.

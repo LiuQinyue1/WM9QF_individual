@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if filter_form.errors or recommendation_form.errors %}Check filters · {% endif %}Overview{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div><h1>Basket overview</h1>
+    {% if dashboard.start %}<p class="date-range">{% include "partials/icon.html" with icon="calendar" %}<span>{{ dashboard.start|date:"j M Y" }}{% if dashboard.start != dashboard.end %} – {{ dashboard.end|date:"j M Y" }}{% endif %}</span><span class="scope-label">{% if filter_query %}Filtered records{% else %}All records{% endif %}</span></p>
+    {% else %}<p class="page-subtitle">Explore shopping frequency and product relationships.</p>{% endif %}
+  </div>
+  <div class="actions">
+    {% include "partials/filter_button.html" %}
+    {% if results_ready and perms.database.export_basketitem %}<a class="button button-secondary" href="{% url 'export_summary' %}{% if filter_query %}?{{ filter_query }}{% endif %}">{% include "partials/icon.html" with icon="download" %}Export summary</a>{% endif %}
+    {% if perms.database.import_basketitem %}<a class="button" href="{% url 'imports' %}">{% include "partials/icon.html" with icon="upload" %}Import data</a>{% endif %}
+  </div>
+</header>
+{% include "partials/filters.html" with destination="analytics" %}
+{% if results_ready %}
+  <section aria-label="Dataset overview" class="metrics">
+    {% for metric in dashboard.metrics %}
+    <div class="metric metric-{{ metric.key }}">
+      <div class="metric-label"><span class="metric-icon">{% include "partials/icon.html" with icon=metric.icon %}</span>{{ metric.label }}{% include "partials/help.html" with key=metric.key label=metric.label tip=metric.tip only %}</div>
+      <div class="metric-content"><strong>{{ metric.total }}</strong>
+        {% if metric.line %}<svg aria-hidden="true" class="spark" viewBox="0 0 104 41" focusable="false">
+          <defs><linearGradient id="fill-{{ metric.key }}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <polygon points="2,41 {{ metric.line }} 102,41" fill="url(#fill-{{ metric.key }})"/>
+          <polyline points="{{ metric.line }}" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% if analysis.summary.records %}
+    {% if dashboard.monthly|length > 1 %}<p class="spark-note">Mini charts show the last {{ dashboard.monthly|slice:"-24:"|length }} observed months on individual scales. <a href="#monthly-data" data-open-months>View monthly data</a></p>{% endif %}
+    {% include "partials/overview_plots.html" %}
+  {% else %}
+    <section class="panel empty-state"><span id="members"></span><span id="sizes"></span><h2>No matching baskets</h2><p>{% if filter_query %}Try a wider date range or <a href="{% url 'analytics' %}">clear the filters</a>.{% elif perms.database.import_basketitem %}<a href="{% url 'imports' %}">Import your first CSV</a> to see the charts.{% else %}No records are available yet.{% endif %}</p></section>
+  {% endif %}
+{% else %}
+  <p class="notice notice-warning" role="alert">Check the {% if filter_form.errors %}<a href="#filters">basket filters</a>{% if recommendation_form.errors %} and {% endif %}{% endif %}{% if recommendation_form.errors %}<a href="#relationships">relationship fields</a>{% endif %} to see results.</p>
+{% endif %}
+{% include "partials/relationships.html" %}
+{% endblock %}

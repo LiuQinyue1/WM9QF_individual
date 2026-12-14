@@ -1,0 +1,189 @@
+{
+  "question": "For baskets containing whole milk, does ranking by shared-basket counts identify the strongest relative associations?",
+  "criterion": "At least 20 shared baskets. Return the five highest lifts, breaking ties by shared count and then item name.",
+  "source": {
+    "filename": "Supermarket_dataset_PAI.csv",
+    "sha256": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd",
+    "date_format": "DD-MM-YYYY",
+    "duplicates": "Preserve source observations. Count each item at most once per member and date."
+  },
+  "runtime": {
+    "python": "3.14.5",
+    "django": "5.2.20",
+    "sqlite": "3.50.4"
+  },
+  "method": [
+    "Run the original V3 and the revised V4 web applications with the same CSV and interpreter. Use a fresh process, isolated bytecode cache, temporary SQLite database and synthetic account for each request.",
+    "Migrate, then call import_service().commit with the preserve policy. Use the Django test client to GET each URL below without member, date or item scope filters.",
+    "Read the ranked recommendations from the rendered response context. Omitting rank_by tests the web default in each release. Explicit count ranking in V4 is the control.",
+    "Independently reconstruct member-date sets using csv.DictReader and NFKC case folding. Filter candidates by the minimum shared count. Sort the entire candidate list and verify all three top fives including their lift values."
+  ],
+  "definitions": {
+    "confidence": "shared_baskets / source_baskets",
+    "baseline_rate": "target_baskets / all_baskets",
+    "lift": "confidence / baseline_rate",
+    "precision": "Rates and lift are rounded to eight decimal places after ranking."
+  },
+  "scope": {
+    "records": 38765,
+    "members": 3898,
+    "items": 167,
+    "baskets": 14963,
+    "source_baskets": 2363,
+    "eligible_neighbours": 62,
+    "eligible_neighbours_above_baseline": 3
+  },
+  "runs": {
+    "v3_original": {
+      "request": "GET /analytics/?item=whole+milk&top_k=5&min_shared_baskets=20",
+      "http_status": 200,
+      "ranking": "count",
+      "rows_above_baseline": 0,
+      "top_five": [
+        {
+          "item": "other vegetables",
+          "shared_baskets": 222,
+          "target_baskets": 1827,
+          "confidence": 0.09394837,
+          "baseline_rate": 0.12210118,
+          "lift": 0.76943047
+        },
+        {
+          "item": "rolls/buns",
+          "shared_baskets": 209,
+          "target_baskets": 1646,
+          "confidence": 0.08844689,
+          "baseline_rate": 0.11000468,
+          "lift": 0.80402844
+        },
+        {
+          "item": "soda",
+          "shared_baskets": 174,
+          "target_baskets": 1453,
+          "confidence": 0.07363521,
+          "baseline_rate": 0.0971062,
+          "lift": 0.75829569
+        },
+        {
+          "item": "yogurt",
+          "shared_baskets": 167,
+          "target_baskets": 1285,
+          "confidence": 0.07067287,
+          "baseline_rate": 0.0858785,
+          "lift": 0.82294024
+        },
+        {
+          "item": "sausage",
+          "shared_baskets": 134,
+          "target_baskets": 903,
+          "confidence": 0.05670758,
+          "baseline_rate": 0.06034886,
+          "lift": 0.93966273
+        }
+      ]
+    },
+    "v4_default": {
+      "request": "GET /analytics/?item=whole+milk&top_k=5&min_shared_baskets=20",
+      "http_status": 200,
+      "ranking": "lift",
+      "rows_above_baseline": 3,
+      "top_five": [
+        {
+          "item": "semi-finished bread",
+          "shared_baskets": 25,
+          "target_baskets": 142,
+          "confidence": 0.01057977,
+          "baseline_rate": 0.00949008,
+          "lift": 1.11482479
+        },
+        {
+          "item": "detergent",
+          "shared_baskets": 21,
+          "target_baskets": 129,
+          "confidence": 0.00888701,
+          "baseline_rate": 0.00862127,
+          "lift": 1.03082404
+        },
+        {
+          "item": "ham",
+          "shared_baskets": 41,
+          "target_baskets": 256,
+          "confidence": 0.01735083,
+          "baseline_rate": 0.01710887,
+          "lift": 1.01414218
+        },
+        {
+          "item": "bottled beer",
+          "shared_baskets": 107,
+          "target_baskets": 678,
+          "confidence": 0.04528142,
+          "baseline_rate": 0.04531177,
+          "lift": 0.99933026
+        },
+        {
+          "item": "candy",
+          "shared_baskets": 32,
+          "target_baskets": 215,
+          "confidence": 0.01354211,
+          "baseline_rate": 0.01436878,
+          "lift": 0.94246769
+        }
+      ]
+    },
+    "v4_count": {
+      "request": "GET /analytics/?item=whole+milk&top_k=5&min_shared_baskets=20&rank_by=count",
+      "http_status": 200,
+      "ranking": "count",
+      "rows_above_baseline": 0,
+      "top_five": [
+        {
+          "item": "other vegetables",
+          "shared_baskets": 222,
+          "target_baskets": 1827,
+          "confidence": 0.09394837,
+          "baseline_rate": 0.12210118,
+          "lift": 0.76943047
+        },
+        {
+          "item": "rolls/buns",
+          "shared_baskets": 209,
+          "target_baskets": 1646,
+          "confidence": 0.08844689,
+          "baseline_rate": 0.11000468,
+          "lift": 0.80402844
+        },
+        {
+          "item": "soda",
+          "shared_baskets": 174,
+          "target_baskets": 1453,
+          "confidence": 0.07363521,
+          "baseline_rate": 0.0971062,
+          "lift": 0.75829569
+        },
+        {
+          "item": "yogurt",
+          "shared_baskets": 167,
+          "target_baskets": 1285,
+          "confidence": 0.07067287,
+          "baseline_rate": 0.0858785,
+          "lift": 0.82294024
+        },
+        {
+          "item": "sausage",
+          "shared_baskets": 134,
+          "target_baskets": 903,
+          "confidence": 0.05670758,
+          "baseline_rate": 0.06034886,
+          "lift": 0.93966273
+        }
+      ]
+    }
+  },
+  "checks": {
+    "v3_meets_lift_criterion": false,
+    "v4_default_matches_full_lift_sort": true,
+    "v4_count_reproduces_v3": true,
+    "all_three_match_independent_calculation_for_their_selected_metric": true
+  },
+  "interpretation": "The original count ranking answered a popularity question. All five associated products appeared less frequently with whole milk than across all baskets. Lift corrects for baseline popularity. A lift above one describes this sample and does not establish causation or promotional benefit."
+}

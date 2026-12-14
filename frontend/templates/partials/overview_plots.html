@@ -1,0 +1,108 @@
+<div class="chart-grid">
+  {% include "partials/activity.html" %}
+  <section class="panel plot-panel" aria-labelledby="items-title">
+    <h2 id="items-title">Top 10 items by basket count</h2>
+    <p class="panel-description">
+      {{ dashboard.item_chart.scope }}&nbsp;{% include "partials/help.html" with key="frequent" label="most frequent items" tip=dashboard.item_chart.tip only %}
+    </p>
+    {% include "partials/chart.html" with kind="items" alt="Items ranked by basket count. Open Item frequencies for the data." %}
+    <details class="plot-data">
+      <summary>Item frequencies</summary>
+      <p class="form-help">Baskets count each item once per basket. Records count every entry, including repeats.</p>
+      {% include "partials/table_start.html" with name="Most frequent items by basket appearances" %}
+        <thead><tr><th scope="col">Item</th><th scope="col">Baskets</th><th scope="col">Records</th></tr></thead>
+        <tbody>{% for row in analysis.item_frequency|slice:":10" %}<tr><th scope="row">{{ row.item }}</th><td>{{ row.baskets }}</td><td>{{ row.records }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% include "partials/table_start.html" with name="Least frequent items by basket appearances" %}
+        <thead><tr><th scope="col">Item</th><th scope="col">Baskets</th><th scope="col">Records</th></tr></thead>
+        <tbody>{% for row in analysis.least_items|slice:":10" %}<tr><th scope="row">{{ row.item }}</th><td>{{ row.baskets }}</td><td>{{ row.records }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </details>
+  </section>
+</div>
+
+<section id="sizes" class="section-block" tabindex="-1" aria-labelledby="size-title">
+  <h2 id="size-title" class="section-title">Basket sizes</h2>
+  <div class="chart-grid">
+    <section class="panel plot-panel" aria-labelledby="histogram-title">
+      <h3 id="histogram-title">Size distribution</h3>
+      <p class="panel-description">Baskets grouped by number of distinct items {% include "partials/help.html" with key="histogram" label="size distribution" tip="Find a size on the horizontal axis. Bar height counts baskets of that size or within that interval. Use the cumulative chart to combine all the smaller sizes." only %}</p>
+      {% include "partials/chart.html" with kind="sizes" alt="Histogram of basket sizes. Expand Basket counts to read the value of each bar." %}
+      <details class="plot-data" id="histogram-data">
+        <summary>Basket counts</summary>
+        {% include "partials/table_start.html" with name="Exact basket counts by histogram interval" %}
+          <thead><tr><th scope="col">Distinct items</th><th scope="col">Baskets</th></tr></thead>
+          <tbody>{% for row in dashboard.bins %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.count }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </details>
+    </section>
+    <section class="panel plot-panel" aria-labelledby="ecdf-title">
+      <h3 id="ecdf-title">Cumulative distribution</h3>
+      <p class="panel-description">Share of baskets at or below each size {% include "partials/help.html" with key="ecdf" label="cumulative distribution" tip="Pick a size on the horizontal axis and read the step height. At 2, it includes baskets with one or two distinct items. To find the size covering 95%, look for the first step at or above 95%." only %}</p>
+      {% include "partials/chart.html" with kind="ecdf" alt="Step chart of cumulative proportions. Expand Cumulative data for the values." %}
+      <p class="reading">At least 95% of baskets contain <strong>{{ dashboard.cover_95 }} distinct item{{ dashboard.cover_95|pluralize }} or fewer</strong>.</p>
+      <div class="detail-help border-above">
+        {% include "partials/help.html" with key="cumulative" label="cumulative data" tip="For a size of 3, Exactly counts baskets with three distinct items. At most adds all smaller baskets. Divide that running total by all selected baskets to get the cumulative share." only %}
+        <details>
+          <summary>Cumulative data</summary>
+          <p class="form-help">The two counts are numbers of baskets. The percentage includes every size up to this row.</p>
+          {% include "partials/table_start.html" with name="Empirical cumulative distribution of basket sizes" %}
+            <thead class="wrap-head"><tr><th scope="col">Distinct items</th><th scope="col">Exactly this size</th><th scope="col">At most this size</th><th scope="col">Cumulative share</th></tr></thead>
+            <tbody>{% for row in dashboard.cumulative %}<tr><th scope="row">{{ row.size }}</th><td>{{ row.exact }}</td><td>{{ row.total }}</td><td>{{ row.percent|floatformat:4 }}%</td></tr>{% endfor %}</tbody>
+          </table></div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <div class="panel">
+    <h3>Summary statistics</h3>
+    <p class="panel-description">Size counts distinct items per basket, so repeated records of the same item count once. {% include "partials/help.html" with key="statistics" label="summary statistics" tip="The mean is the average size. The median is the middle size. The quartiles bound the middle half of the data and their difference is the interquartile range." only %}</p>
+    <dl class="detail-list">
+      <div><dt>Mean</dt><dd>{{ analysis.size_statistics.mean|floatformat:2|default:"—" }}</dd></div>
+      <div><dt>Median</dt><dd>{{ analysis.size_statistics.median|floatformat:2|default:"—" }}</dd></div>
+      <div><dt>Minimum</dt><dd>{{ analysis.size_statistics.min|default_if_none:"—" }}</dd></div>
+      <div><dt>Maximum</dt><dd>{{ analysis.size_statistics.max|default_if_none:"—" }}</dd></div>
+      <div><dt>First quartile</dt><dd>{{ analysis.size_statistics.q1|floatformat:2|default:"—" }}</dd></div>
+      <div><dt>Third quartile</dt><dd>{{ analysis.size_statistics.q3|floatformat:2|default:"—" }}</dd></div>
+      <div><dt>Interquartile range</dt><dd>{{ analysis.size_statistics.iqr|floatformat:2|default:"—" }}</dd></div>
+      <div><dt>Sample standard deviation</dt><dd>{{ analysis.size_statistics.stdev|floatformat:2|default:"Unavailable" }}</dd></div>
+    </dl>
+    <div class="detail-help">
+      {% include "partials/help.html" with key="examples" label="basket examples" tip="Use these examples to check the grouping. Two milk records on one date for the same member count as one distinct item and two records. This does not establish how many units were sold." only %}
+      <details><summary>Basket examples</summary>
+        <p class="form-help">One row per member and date. Compare product variety with the number of observations.</p>
+        {% include "partials/table_start.html" with name="First 20 baskets in this selection" %}
+          <thead><tr><th scope="col">Member</th><th scope="col">Date</th><th scope="col">Distinct items</th><th scope="col">Records</th></tr></thead>
+          <tbody>{% for row in analysis.basket_sizes|slice:":20" %}<tr><td>{{ row.member }}</td><td>{{ row.date }}</td><td>{{ row.distinct_items }}</td><td>{{ row.records }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="members" class="section-block" tabindex="-1" aria-labelledby="members-title">
+  <div class="section-head">
+    <h2 id="members-title" class="section-title">Member activity</h2>
+    {% if perms.database.export_basketitem %}<a class="button button-secondary" href="{% url 'export_members' %}{% if filter_query %}?{{ filter_query }}{% endif %}">{% include "partials/icon.html" with icon="download" %}Export {{ analysis.summary.members }} members</a>{% endif %}
+  </div>
+  <div class="chart-grid">
+    <div class="panel">
+      <h3>Most active members</h3>
+      <p class="panel-description">Top 20 by shopping days, then records and member number {% include "partials/help.html" with key="active" label="most active members" tip="The number on the left is a member ID. Longer bars mean more distinct shopping dates. More records break a tie, then member number decides. These data do not show spending." only %}</p>
+      {% include "partials/chart.html" with kind="members" chart_height=dashboard.member_height alt="Shopping days per member. The Member ranking table lists each count." %}
+    </div>
+    <div class="panel ranking-table">
+      {% include "partials/table_start.html" with name="Member ranking by shopping days" %}
+        <thead><tr><th scope="col">Member</th><th scope="col">Baskets</th><th scope="col">Records</th></tr></thead>
+        <tbody>{% for row in analysis.member_activity|slice:":20" %}<tr><th scope="row">{{ row.member }}</th><td>{{ row.baskets }}</td><td>{{ row.records }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+  </div>
+  <details class="panel"><summary>Repeat purchases across dates</summary>
+    <p class="panel-description">These members bought the same item on at least two different dates. {% include "partials/help.html" with key="repeat" label="repeat purchases" tip="Read across to see when this member bought this item again. Repeated entries on one day never qualify on their own." only %}</p>
+    {% include "partials/table_start.html" with name="Up to 20 member and item combinations with repeat dates" %}
+      <thead><tr><th scope="col">Member</th><th scope="col">Item</th><th scope="col">Distinct purchase dates</th></tr></thead>
+      <tbody>{% for row in analysis.repeat_purchases|slice:":20" %}<tr><td>{{ row.member }}</td><td>{{ row.item }}</td><td>{{ row.dates|join:", " }}</td></tr>{% empty %}<tr><td colspan="3">No repeat purchases in this selection.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</section>

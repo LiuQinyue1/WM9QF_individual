@@ -1,0 +1,594 @@
+{
+  "cleaning": {
+    "input_rows": 38765,
+    "accepted_rows": 38765,
+    "rejected_rows": 0,
+    "duplicate_candidates": 1491,
+    "duplicates_removed": 0,
+    "normalised_item_rows": 823,
+    "duplicate_policy": "preserve",
+    "date_format": "%d-%m-%Y",
+    "rule_version": "basket-cleaning-v2",
+    "source_hash": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd"
+  },
+  "duplicate_rows_beyond_first": 759,
+  "unit": "One presence per distinct item in each member-day or entire member history.",
+  "member_day": {
+    "groups": 14963,
+    "distinct_items_per_group": {
+      "mean": 2.539998663369645,
+      "median": 2,
+      "minimum": 1,
+      "maximum": 10,
+      "histogram": {
+        "1": 205,
+        "2": 10012,
+        "3": 2727,
+        "4": 1273,
+        "5": 338,
+        "6": 179,
+        "7": 113,
+        "8": 96,
+        "9": 19,
+        "10": 1
+      }
+    },
+    "nodes": 167,
+    "edges": 6260,
+    "pair_contributions": 37686,
+    "top_weighted_degrees": {
+      "whole milk": 4533,
+      "other vegetables": 3362,
+      "rolls/buns": 3174,
+      "soda": 2784,
+      "yogurt": 2551
+    },
+    "thresholds": [
+      {
+        "minimum_shared_groups": 1,
+        "eligible_pairs": 6260,
+        "above_baseline": 2994
+      },
+      {
+        "minimum_shared_groups": 10,
+        "eligible_pairs": 962,
+        "above_baseline": 232
+      },
+      {
+        "minimum_shared_groups": 20,
+        "eligible_pairs": 412,
+        "above_baseline": 65
+      },
+      {
+        "minimum_shared_groups": 30,
+        "eligible_pairs": 204,
+        "above_baseline": 18
+      },
+      {
+        "minimum_shared_groups": 50,
+        "eligible_pairs": 90,
+        "above_baseline": 7
+      }
+    ],
+    "top_ten_by_count": [
+      {
+        "item_a": "other vegetables",
+        "item_b": "whole milk",
+        "groups": 222,
+        "lift": 0.7694304712706219
+      },
+      {
+        "item_a": "rolls/buns",
+        "item_b": "whole milk",
+        "groups": 209,
+        "lift": 0.8040284376030017
+      },
+      {
+        "item_a": "soda",
+        "item_b": "whole milk",
+        "groups": 174,
+        "lift": 0.7582956912879477
+      },
+      {
+        "item_a": "whole milk",
+        "item_b": "yogurt",
+        "groups": 167,
+        "lift": 0.8229402378760758
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "rolls/buns",
+        "groups": 158,
+        "lift": 0.7861535586427697
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "soda",
+        "groups": 145,
+        "lift": 0.8173019150307519
+      },
+      {
+        "item_a": "sausage",
+        "item_b": "whole milk",
+        "groups": 134,
+        "lift": 0.9396627314134621
+      },
+      {
+        "item_a": "tropical fruit",
+        "item_b": "whole milk",
+        "groups": 123,
+        "lift": 0.7681076857970637
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "yogurt",
+        "groups": 121,
+        "lift": 0.7711917433908578
+      },
+      {
+        "item_a": "rolls/buns",
+        "item_b": "soda",
+        "groups": 121,
+        "lift": 0.7570221747605616
+      }
+    ],
+    "top_ten_above_baseline_at_30": [
+      {
+        "item_a": "curd",
+        "item_b": "sausage",
+        "groups": 44,
+        "lift": 1.4466153386419167
+      },
+      {
+        "item_a": "brown bread",
+        "item_b": "canned beer",
+        "groups": 36,
+        "lift": 1.3629366489046773
+      },
+      {
+        "item_a": "frozen vegetables",
+        "item_b": "sausage",
+        "groups": 31,
+        "lift": 1.2259664813919129
+      },
+      {
+        "item_a": "bottled beer",
+        "item_b": "sausage",
+        "groups": 50,
+        "lift": 1.2220000849348451
+      },
+      {
+        "item_a": "frankfurter",
+        "item_b": "other vegetables",
+        "groups": 77,
+        "lift": 1.1161495948191096
+      },
+      {
+        "item_a": "sausage",
+        "item_b": "yogurt",
+        "groups": 86,
+        "lift": 1.1089864739670188
+      },
+      {
+        "item_a": "frozen vegetables",
+        "item_b": "root vegetables",
+        "groups": 32,
+        "lift": 1.0977511526231203
+      },
+      {
+        "item_a": "chocolate",
+        "item_b": "rolls/buns",
+        "groups": 42,
+        "lift": 1.0815919096513482
+      },
+      {
+        "item_a": "frozen meals",
+        "item_b": "other vegetables",
+        "groups": 32,
+        "lift": 1.0441343547539454
+      },
+      {
+        "item_a": "meat",
+        "item_b": "other vegetables",
+        "groups": 32,
+        "lift": 1.0399909644573027
+      }
+    ],
+    "whole_milk_top_five_at_20": {
+      "count": [
+        {
+          "item": "other vegetables",
+          "groups": 222,
+          "confidence": 0.09394837071519255,
+          "lift": 0.7694304712706219
+        },
+        {
+          "item": "rolls/buns",
+          "groups": 209,
+          "confidence": 0.08844688954718578,
+          "lift": 0.8040284376030017
+        },
+        {
+          "item": "soda",
+          "groups": 174,
+          "confidence": 0.07363520947947524,
+          "lift": 0.7582956912879477
+        },
+        {
+          "item": "yogurt",
+          "groups": 167,
+          "confidence": 0.07067287346593314,
+          "lift": 0.8229402378760758
+        },
+        {
+          "item": "sausage",
+          "groups": 134,
+          "confidence": 0.05670757511637749,
+          "lift": 0.9396627314134621
+        }
+      ],
+      "lift": [
+        {
+          "item": "semi-finished bread",
+          "groups": 25,
+          "confidence": 0.010579771476936098,
+          "lift": 1.1148247930239072
+        },
+        {
+          "item": "detergent",
+          "groups": 21,
+          "confidence": 0.008887008040626322,
+          "lift": 1.0308240411774547
+        },
+        {
+          "item": "ham",
+          "groups": 41,
+          "confidence": 0.017350825222175202,
+          "lift": 1.0141421789039358
+        },
+        {
+          "item": "bottled beer",
+          "groups": 107,
+          "confidence": 0.0452814219212865,
+          "lift": 0.999330259894115
+        },
+        {
+          "item": "candy",
+          "groups": 32,
+          "confidence": 0.013542107490478206,
+          "lift": 0.9424676947908158
+        }
+      ]
+    }
+  },
+  "member_history": {
+    "groups": 3898,
+    "distinct_items_per_group": {
+      "mean": 8.918932786044126,
+      "median": 8.5,
+      "minimum": 1,
+      "maximum": 26,
+      "histogram": {
+        "1": 6,
+        "2": 248,
+        "3": 87,
+        "4": 331,
+        "5": 261,
+        "6": 381,
+        "7": 303,
+        "8": 332,
+        "9": 340,
+        "10": 296,
+        "11": 276,
+        "12": 238,
+        "13": 181,
+        "14": 179,
+        "15": 123,
+        "16": 97,
+        "17": 66,
+        "18": 46,
+        "19": 39,
+        "20": 28,
+        "21": 15,
+        "22": 13,
+        "23": 3,
+        "24": 5,
+        "25": 2,
+        "26": 2
+      }
+    },
+    "nodes": 167,
+    "edges": 9824,
+    "pair_contributions": 175434,
+    "top_weighted_degrees": {
+      "whole milk": 17064,
+      "other vegetables": 14159,
+      "rolls/buns": 13184,
+      "soda": 11748,
+      "yogurt": 10889
+    },
+    "thresholds": [
+      {
+        "minimum_shared_groups": 1,
+        "eligible_pairs": 9824,
+        "above_baseline": 7341
+      },
+      {
+        "minimum_shared_groups": 10,
+        "eligible_pairs": 3464,
+        "above_baseline": 2999
+      },
+      {
+        "minimum_shared_groups": 20,
+        "eligible_pairs": 2099,
+        "above_baseline": 1897
+      },
+      {
+        "minimum_shared_groups": 30,
+        "eligible_pairs": 1476,
+        "above_baseline": 1368
+      },
+      {
+        "minimum_shared_groups": 50,
+        "eligible_pairs": 852,
+        "above_baseline": 806
+      }
+    ],
+    "top_ten_by_count": [
+      {
+        "item_a": "other vegetables",
+        "item_b": "whole milk",
+        "groups": 746,
+        "lift": 1.1091062487222754
+      },
+      {
+        "item_a": "rolls/buns",
+        "item_b": "whole milk",
+        "groups": 696,
+        "lift": 1.1144838102499344
+      },
+      {
+        "item_a": "soda",
+        "item_b": "whole milk",
+        "groups": 589,
+        "lift": 1.051972699098095
+      },
+      {
+        "item_a": "whole milk",
+        "item_b": "yogurt",
+        "groups": 587,
+        "lift": 1.1615100423460805
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "rolls/buns",
+        "groups": 572,
+        "lift": 1.1143354637250336
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "soda",
+        "groups": 484,
+        "lift": 1.0516953045215554
+      },
+      {
+        "item_a": "other vegetables",
+        "item_b": "yogurt",
+        "groups": 469,
+        "lift": 1.129049829422358
+      },
+      {
+        "item_a": "rolls/buns",
+        "item_b": "soda",
+        "groups": 467,
+        "lift": 1.0929282546803347
+      },
+      {
+        "item_a": "tropical fruit",
+        "item_b": "whole milk",
+        "groups": 454,
+        "lift": 1.0876717683458244
+      },
+      {
+        "item_a": "root vegetables",
+        "item_b": "whole milk",
+        "groups": 441,
+        "lift": 1.0706296781169073
+      }
+    ],
+    "top_ten_above_baseline_at_30": [
+      {
+        "item_a": "onions",
+        "item_b": "sliced cheese",
+        "groups": 30,
+        "lift": 1.9491949194919491
+      },
+      {
+        "item_a": "beverages",
+        "item_b": "white bread",
+        "groups": 41,
+        "lift": 1.9086848516696127
+      },
+      {
+        "item_a": "detergent",
+        "item_b": "newspapers",
+        "groups": 31,
+        "lift": 1.7458354402947338
+      },
+      {
+        "item_a": "butter",
+        "item_b": "chewing gum",
+        "groups": 38,
+        "lift": 1.7267492014641765
+      },
+      {
+        "item_a": "chicken",
+        "item_b": "waffles",
+        "groups": 46,
+        "lift": 1.7004400273120401
+      },
+      {
+        "item_a": "cat food",
+        "item_b": "fruit/vegetable juice",
+        "groups": 36,
+        "lift": 1.6850751107748838
+      },
+      {
+        "item_a": "flour",
+        "item_b": "whipped/sour cream",
+        "groups": 37,
+        "lift": 1.6843715693831314
+      },
+      {
+        "item_a": "newspapers",
+        "item_b": "specialty bar",
+        "groups": 48,
+        "lift": 1.6746833743566794
+      },
+      {
+        "item_a": "chewing gum",
+        "item_b": "coffee",
+        "groups": 33,
+        "lift": 1.6501693349753694
+      },
+      {
+        "item_a": "instant food products",
+        "item_b": "soda",
+        "groups": 31,
+        "lift": 1.6480905619203492
+      }
+    ],
+    "whole_milk_top_five_at_20": {
+      "count": [
+        {
+          "item": "other vegetables",
+          "groups": 746,
+          "confidence": 0.4176931690929451,
+          "lift": 1.1091062487222754
+        },
+        {
+          "item": "rolls/buns",
+          "groups": 696,
+          "confidence": 0.3896976483762598,
+          "lift": 1.1144838102499344
+        },
+        {
+          "item": "soda",
+          "groups": 589,
+          "confidence": 0.32978723404255317,
+          "lift": 1.051972699098095
+        },
+        {
+          "item": "yogurt",
+          "groups": 587,
+          "confidence": 0.32866741321388576,
+          "lift": 1.1615100423460805
+        },
+        {
+          "item": "tropical fruit",
+          "groups": 454,
+          "confidence": 0.2541993281075028,
+          "lift": 1.0876717683458244
+        }
+      ],
+      "lift": [
+        {
+          "item": "meat spreads",
+          "groups": 28,
+          "confidence": 0.015677491601343786,
+          "lift": 1.7460246360582308
+        },
+        {
+          "item": "curd cheese",
+          "groups": 34,
+          "confidence": 0.019036954087346025,
+          "lift": 1.6131749354885827
+        },
+        {
+          "item": "house keeping products",
+          "groups": 30,
+          "confidence": 0.0167973124300112,
+          "lift": 1.4550205300485255
+        },
+        {
+          "item": "brandy",
+          "groups": 24,
+          "confidence": 0.013437849944008958,
+          "lift": 1.3784405021512347
+        },
+        {
+          "item": "liquor",
+          "groups": 65,
+          "confidence": 0.036394176931690926,
+          "lift": 1.3773252590265168
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "rule": "Select pairs with at least 20 member-days, then compare both lifts on these same pairs.",
+    "eligible": 412,
+    "daily_lift_above_one": 65,
+    "both_lifts_above_one": 65,
+    "history_lift_above_one": 400,
+    "examples": [
+      {
+        "member_day": {
+          "item_a": "other vegetables",
+          "item_b": "whole milk",
+          "groups": 222,
+          "lift": 0.7694304712706219
+        },
+        "member_history": {
+          "item_a": "other vegetables",
+          "item_b": "whole milk",
+          "groups": 746,
+          "lift": 1.1091062487222754
+        }
+      },
+      {
+        "member_day": {
+          "item_a": "curd",
+          "item_b": "sausage",
+          "groups": 44,
+          "lift": 1.4466153386419167
+        },
+        "member_history": {
+          "item_a": "curd",
+          "item_b": "sausage",
+          "groups": 125,
+          "lift": 1.2882952198893216
+        }
+      },
+      {
+        "member_day": {
+          "item_a": "brown bread",
+          "item_b": "canned beer",
+          "groups": 36,
+          "lift": 1.3629366489046773
+        },
+        "member_history": {
+          "item_a": "brown bread",
+          "item_b": "canned beer",
+          "groups": 117,
+          "lift": 1.336183054025548
+        }
+      },
+      {
+        "member_day": {
+          "item_a": "frozen vegetables",
+          "item_b": "sausage",
+          "groups": 31,
+          "lift": 1.2259664813919129
+        },
+        "member_history": {
+          "item_a": "frozen vegetables",
+          "item_b": "sausage",
+          "groups": 95,
+          "lift": 1.152895392278954
+        }
+      }
+    ]
+  },
+  "interpretation": "Member histories can link purchases on different dates. A rise in history lift need not imply same-day demand. Neither measure establishes causality."
+}

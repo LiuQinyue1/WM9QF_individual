@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{% if filter_form.errors %}Check filters · {% endif %}Records{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Basket records</h1><p class="page-subtitle">Each row represents one item observed in a basket. {% include "partials/help.html" with key="records" label="basket records" tip="The ID identifies an observation. Version tracks edits. Several rows can belong to the same member and day. Repeated rows alone cannot tell you the quantity purchased." only %}</p></div>
+  <div class="actions">{% include "partials/filter_button.html" %}
+  {% if can_add %}<a class="button" href="{% url 'record_add' %}">{% include "partials/icon.html" with icon="plus" %}Add record</a>{% endif %}</div>
+</div>
+{% include "partials/filters.html" with destination="records" %}
+{% if results_ready %}
+<section class="panel" aria-labelledby="records-title">
+  {% if export_checks.count %}
+  <div class="notice notice-warning" role="alert">
+    <strong>{{ export_checks.count }} existing record{{ export_checks.count|pluralize }} would fail CSV import.</strong>
+    Both downloads retain those rows. Review them before importing the file again.
+    <ul>{% for pk, reason in export_checks.examples %}
+      <li>{% if can_edit %}<a href="{% url 'record_edit' pk %}">Record {{ pk }}</a>{% else %}Record {{ pk }}{% endif %} &mdash; {{ reason }}</li>
+    {% endfor %}</ul>
+  </div>
+  {% endif %}
+  <div class="panel-heading">
+    <div class="row-title"><h2 id="records-title" tabindex="-1">Selected records</h2><span class="badge">{{ page_obj.paginator.count }} records</span>{% include "partials/help.html" with key="selection" label="selected records" tip="Filters select whole baskets. The page controls below keep those filters. Downloads include the full selection across all pages." only %}</div>
+    {% if can_export %}
+    <div class="actions">
+      <a class="button button-secondary" href="{% url 'export_records' %}{% if filter_query %}?{{ filter_query }}{% endif %}">{% if filter_query %}Export filtered CSV{% else %}Export all records{% endif %}</a>
+      <a class="button button-quiet" href="{% url 'export_records' %}?mode=raw{% if filter_query %}&amp;{{ filter_query }}{% endif %}">Raw CSV for re-import</a>
+    </div>
+    {% elif perms.database.export_basketitem %}<p class="notice">This selection exceeds the analysis limit. Narrow the selection to enable downloads.</p>{% endif %}
+  </div>
+  {% if export_checks.needs_transfer %}
+  <p class="notice notice-warning" role="status">
+    This Raw CSV exceeds the web import limit. On a fresh installation, use
+    <code>Setup_BasketLab.cmd --transfer --csv "basket-records.csv"</code> with the downloaded file.
+    {% if filter_query %}Clear filters before downloading to transfer all records.{% endif %}
+  </p>
+  {% endif %}
+  {% if can_export %}<p class="form-help">Downloads include all matching pages. Use the first option for spreadsheets. Raw CSV keeps original text and uses ISO dates.</p>{% endif %}
+  <div class="table-wrap" role="region" aria-label="Selected basket records" tabindex="0">
+    <table class="data-table">
+      <caption>Individual observations. Repeated rows do not establish quantity.</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Member</th><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Version</th>{% if can_edit or can_delete %}<th scope="col">Actions</th>{% endif %}</tr></thead>
+      <tbody>
+        {% for row in page_obj %}
+        <tr><td>{{ row.id }}</td><td>{{ row.transaction.member_id }}</td><td>{{ row.transaction.date|date:"Y-m-d" }}</td><td>{{ row.item.name }}</td><td>{{ row.version }}</td>
+          {% if can_edit or can_delete %}<td><div class="row-actions">{% if can_edit %}<a href="{% url 'record_edit' row.pk %}" aria-label="Edit record {{ row.id }}">Edit</a>{% endif %}{% if can_delete %}<a class="danger-link" href="{% url 'record_delete' row.pk %}" aria-label="Delete record {{ row.id }}">Delete</a>{% endif %}</div></td>{% endif %}
+        </tr>
+        {% empty %}<tr><td colspan="{% if can_edit or can_delete %}6{% else %}5{% endif %}"><div class="empty-state"><h3>No matching records</h3><p>Adjust the filters or import a dataset to get started.</p>{% if perms.database.import_basketitem %}<a href="{% url 'imports' %}">Go to import</a>{% endif %}</div></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <nav class="pagination" aria-label="Record pages">
+    <span id="page-count" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    <div class="page-controls">
+      <div class="page-links">
+        {% if page_obj.has_previous %}
+        <a class="button button-secondary button-small" href="{% querystring page=1 %}#records-title">First</a>
+        <a class="button button-secondary button-small" href="{% querystring page=page_obj.previous_page_number %}#records-title">Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+        <a class="button button-secondary button-small" href="{% querystring page=page_obj.next_page_number %}#records-title">Next</a>
+        <a class="button button-secondary button-small" href="{% querystring page=page_obj.paginator.num_pages %}#records-title">Last</a>
+        {% endif %}
+      </div>
+      <form class="page-jump" action="{% url 'records' %}#records-title" method="get">
+        {% for field in filter_form %}{% if field.value %}<input type="hidden" name="{{ field.html_name }}" value="{{ field.value }}">{% endif %}{% endfor %}
+        <label for="record-page">Go to page</label>
+        <input type="number" id="record-page" name="page" min="1" max="{{ page_obj.paginator.num_pages }}" step="1" required inputmode="numeric" aria-describedby="page-count">
+        <button class="button button-small" type="submit">Go</button>
+      </form>
+    </div>
+  </nav>
+  {% endif %}
+</section>
+{% else %}
+<p class="notice notice-warning" role="alert">Correct the filters above to view or export records.</p>
+{% endif %}
+{% endblock %}

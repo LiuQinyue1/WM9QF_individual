@@ -1,0 +1,69 @@
+Name                                           Stmts   Miss Branch BrPart     Cover   Missing
+---------------------------------------------------------------------------------------------
+backend\__init__.py                                0      0      0      0   100.00%
+backend\activity_logger.py                         8      0      2      0   100.00%
+backend\bootstrap.py                               7      0      0      0   100.00%
+backend\config.py                                 13      1      4      1    88.24%   15
+backend\contracts.py                              12     12      0      0     0.00%   3-31
+backend\dbvault.py                               167     24     83     15    83.60%   23-24, 53, 61, 76, 78, 89, 90->exit, 117, 130-132, 135, 146, 171->175, 195, 206, 214-217, 219-220, 228-230, 234
+backend\domain.py                                 49      0     20      0   100.00%
+backend\encrypted_sqlite\__init__.py               0      0      0      0   100.00%
+backend\encrypted_sqlite\base.py                  55      6     10      1    89.23%   17-18, 68, 70-72
+backend\exceptions.py                              6      0      0      0   100.00%
+backend\forms.py                                  97      3     21      3    94.92%   30, 115-116, 134->exit, 155->150
+backend\keyring_local.py                         146     44     64     20    62.86%   34, 48, 69, 77, 90-91, 94, 97, 100, 110-111, 114-117, 120, 122-124, 126, 130, 135, 140, 145, 153-157, 159, 161, 166-179
+backend\local_tls.py                              94      5     28      5    91.80%   94, 100, 126, 138, 149
+backend\middleware.py                             78      6     26      1    93.27%   29-30, 32, 85-87
+backend\permissions.py                            15      0      8      0   100.00%
+backend\services\__init__.py                       0      0      0      0   100.00%
+backend\services\analysis_reuse.py                70      2     29      7    90.91%   36, 51->exit, 57->60, 83->85, 92->96, 95, 118->exit
+backend\services\analytics.py                     89      0     62      7    95.36%   79->exit, 118->exit, 134->exit, 137->exit, 147->exit, 155->exit, 184->exit
+backend\services\basket_service.py                26      0      8      0   100.00%
+backend\services\import_service.py                52      0     22      0   100.00%
+backend\services\item_graph.py                    88      0     43      0   100.00%
+backend\services\recommendation.py                56      0     30      3    96.51%   54->exit, 96->exit, 116->exit
+backend\session_guard.py                          72      1     30      1    98.04%   30
+backend\settings.py                               89     14     28     12    77.78%   30, 35-36, 37->47, 39, 44-45, 48, 50->exit, 56, 58, 80, 82, 133-134, 143
+backend\traffic.py                               124      5     46      2    95.88%   68->70, 82-83, 94, 98-99
+backend\uploads.py                                40      2      4      0    95.45%   23-24
+backend\urls.py                                   15      0      0      0   100.00%
+backend\views\__init__.py                          0      0      0      0   100.00%
+backend\views\analytics.py                        64      0     20      0   100.00%
+backend\views\common.py                           24      0     11      2    94.29%   21->exit, 23->exit
+backend\views\imports.py                         170     14     65     11    89.36%   32, 37, 60, 81, 96-98, 115, 123, 152, 155, 161, 168, 214
+backend\views\records.py                         103      4     48      4    94.70%   35->37, 52->46, 109-110, 129, 159
+backend\views\reports.py                         113      3     61      3    96.55%   72-73, 129->exit, 155
+backend\wsgi.py                                    4      4      0      0     0.00%   1-5
+data_processing\__init__.py                        0      0      0      0   100.00%
+data_processing\cleaner.py                        64      0     22      1    98.84%   87->exit
+data_processing\convert_csv.py                    60      3     20      3    92.50%   22, 64, 86
+data_processing\exporter.py                       32      0     16      1    97.92%   38->exit
+data_processing\import_worker.py                  17      1      4      0    95.24%   15
+data_processing\loader.py                         84      0     42      1    99.21%   97->exit
+data_processing\validators.py                     81      1     39      1    98.33%   47
+database\__init__.py                               0      0      0      0   100.00%
+database\apps.py                                   7      0      0      0   100.00%
+database\basket_repository.py                    156      3     92     11    94.35%   90->exit, 148, 163, 207->exit, 208->exit, 211->exit, 214->exit, 218->exit, 219->exit, 227->exit, 247
+database\management\__init__.py                    0      0      0      0   100.00%
+database\management\commands\__init__.py           0      0      0      0   100.00%
+database\management\commands\load_dataset.py      72      2     32      3    95.19%   40-41, 91->exit, 92->exit, 93->exit
+database\management\commands\runhttps.py         149     72     41      5    47.89%   54, 67, 74-76, 82-86, 89-92, 95-102, 107-124, 152-154, 158-190
+database\management\commands\set_role.py          22      3      4      1    84.62%   21-22, 28
+database\management\commands\setup_roles.py       21      1     12      4    84.85%   16->exit, 17->exit, 24, 28->exit
+database\migrations\0001_initial.py                7      0      0      0   100.00%
+database\migrations\0002_importoperation.py        6      0      0      0   100.00%
+database\migrations\0003_datasetrevision.py        8      0      0      0   100.00%
+database\migrations\__init__.py                    0      0      0      0   100.00%
+database\models.py                                71      2      2      0    97.26%   19, 32
+database\queries.py                               63      0     30      1    98.92%   169->exit
+frontend\__init__.py                               0      0      0      0   100.00%
+frontend\activity.py                              37      1     18      3    92.73%   42, 51->exit, 57->exit
+frontend\charts.py                               294     10    123     10    95.20%   33, 39, 45->exit, 190->exit, 228-229, 269, 328, 344, 367->exit, 441-442, 444, 461->457
+frontend\dashboard.py                             51      0     24      3    96.00%   13->exit, 14->exit, 105->exit
+frontend\network.py                               28      0     16      0   100.00%
+local_setup.py                                   144     75     50      6    45.88%   32->37, 46-48, 59-70, 75-97, 126, 132-138, 143-165, 169-179, 183-194, 198
+manage.py                                         14      4      8      3    59.09%   9, 11-13, 18->exit
+runhttps.py                                        5      5      2      0     0.00%   2-8
+secure_start.py                                    5      5      4      0     0.00%   2-9
+---------------------------------------------------------------------------------------------
+TOTAL                                           3444    338   1374    155    88.31%

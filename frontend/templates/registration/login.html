@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{% if form.errors %}Check your details · {% endif %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-cover">
+    {% include "partials/brand.html" %}
+    <div class="auth-art">
+      <p>Supermarket<br>basket analytics</p>
+      <svg viewBox="0 0 530 345" aria-hidden="true" focusable="false" fill="none">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#9eaef4" opacity=".42"/></pattern>
+          <linearGradient id="bars" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#95a8ff"/><stop offset="1" stop-color="#455fda"/></linearGradient>
+        </defs>
+        <rect width="530" height="345" fill="url(#dots)"/>
+        <path d="M30 220 245 327 504 197 289 90 30 220ZM83 247l260-130M137 274l260-130M191 301l260-130M95 188l215 107M160 155l215 107M225 123l215 107" stroke="#8198fa" opacity=".5"/>
+        <g stroke-linejoin="round" stroke-width="1.4">
+          <path d="M100 170v60l66 33v-60z" fill="url(#bars)"/><path d="M166 203v60l65-33v-60z" fill="#2f44aa"/><path d="m100 170 66 33 65-33-66-33z" fill="#cad3ff"/>
+          <path d="M201 102v148l66 33V135z" fill="url(#bars)"/><path d="M267 135v148l65-33V102z" fill="#344cba"/><path d="m201 102 66 33 65-33-66-33z" fill="#d8dfff"/>
+          <path d="M311 56v134l66 33V89z" fill="#55d4c0"/><path d="M377 89v134l65-33V56z" fill="#16857f"/><path d="m311 56 66 33 65-33-66-33z" fill="#a2f5df"/>
+        </g>
+        <path d="M49 170 130 108 191 152 239 119 294 190 353 151 430 171 498 117" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#fff" stroke-width="3" fill="#243b97">
+        <circle cx="49" cy="170" r="5"/><circle cx="130" cy="108" r="5"/><circle cx="191" cy="152" r="5"/><circle cx="239" cy="119" r="5"/><circle cx="294" cy="190" r="5"/><circle cx="353" cy="151" r="5"/><circle cx="430" cy="171" r="5"/><circle cx="498" cy="117" r="5"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <h1>Sign in</h1>
+    {% if temporary_demo %}
+      <p class="page-subtitle">Temporary demo. Use the login shown in the terminal. Changes expire when you stop the demo.</p>
+    {% else %}
+      <p class="page-subtitle">Enter your BasketLab username and password.</p>
+    {% endif %}
+    <form class="form-stack" method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button" type="submit" data-busy-label="Signing in…">Sign in</button>
+    </form>
+    <p class="form-help">Your username is separate from the member numbers in the dataset.</p>
+  </div>
+</div>
+{% endblock %}

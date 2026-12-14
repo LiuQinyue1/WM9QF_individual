@@ -1,0 +1,259 @@
+{
+  "status": "passed",
+  "isolated_sqlite": true,
+  "csrf_enforced": true,
+  "steps": {
+    "migrate": {
+      "status": "passed",
+      "seconds": 1.0359
+    },
+    "create_temporary_account": {
+      "status": "passed",
+      "seconds": 2.356
+    },
+    "login_page": {
+      "status": "passed",
+      "seconds": 0.7878
+    },
+    "login": {
+      "status": "passed",
+      "seconds": 1.7915
+    },
+    "preview": {
+      "status": "passed",
+      "seconds": 8.1396
+    },
+    "commit": {
+      "status": "passed",
+      "seconds": 11.7719
+    },
+    "records_page": {
+      "status": "passed",
+      "seconds": 0.4395
+    },
+    "member_1808_export": {
+      "status": "passed",
+      "seconds": 0.0266
+    },
+    "invalid_scope": {
+      "status": "passed",
+      "seconds": 0.0164
+    },
+    "sql_overview": {
+      "status": "passed",
+      "seconds": 0.3055
+    },
+    "sql_item_frequency": {
+      "status": "passed",
+      "seconds": 0.2774
+    },
+    "sql_member_activity": {
+      "status": "passed",
+      "seconds": 0.522
+    },
+    "sql_daily_activity": {
+      "status": "passed",
+      "seconds": 0.5966
+    },
+    "sql_monthly_activity": {
+      "status": "passed",
+      "seconds": 0.2593
+    },
+    "sql_common_pairs": {
+      "status": "passed",
+      "seconds": 0.9835
+    },
+    "sql_basket_sizes": {
+      "status": "passed",
+      "seconds": 0.4587
+    },
+    "sql_filtered_records": {
+      "status": "passed",
+      "seconds": 0.6196
+    },
+    "analytics_and_recommendations": {
+      "status": "passed",
+      "seconds": 1.764
+    },
+    "chart_items": {
+      "status": "passed",
+      "seconds": 0.048
+    },
+    "chart_trend": {
+      "status": "passed",
+      "seconds": 0.005
+    },
+    "chart_sizes": {
+      "status": "passed",
+      "seconds": 0.0247
+    },
+    "chart_ecdf": {
+      "status": "passed",
+      "seconds": 0.0048
+    },
+    "chart_members": {
+      "status": "passed",
+      "seconds": 0.0052
+    },
+    "export_records": {
+      "status": "passed",
+      "seconds": 0.6682
+    },
+    "export_members": {
+      "status": "passed",
+      "seconds": 0.1853
+    },
+    "export_summary": {
+      "status": "passed",
+      "seconds": 0.0171
+    },
+    "export_rejected": {
+      "status": "passed",
+      "seconds": 5.7073
+    }
+  },
+  "python_version": "3.14.5",
+  "django_version": "5.2.20",
+  "database_migrations_applied": [
+    "0001_initial",
+    "0002_importoperation",
+    "0003_datasetrevision"
+  ],
+  "input_bytes": 1103280,
+  "source_sha256": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd",
+  "cleaning": {
+    "input_rows": 38765,
+    "accepted_rows": 38765,
+    "rejected_rows": 0,
+    "duplicate_candidates": 1491,
+    "duplicates_removed": 0,
+    "normalised_item_rows": 823
+  },
+  "counts": {
+    "records": 38765,
+    "members": 3898,
+    "baskets": 14963,
+    "items": 167
+  },
+  "filter_control": {
+    "valid_export_rows": 10,
+    "invalid_scope_status": 400,
+    "invalid_export_status": 400,
+    "invalid_scope_download_links": 0
+  },
+  "sql_queries": {
+    "overview": {
+      "http_status": 200,
+      "returned_rows": 1,
+      "truncated": false
+    },
+    "item_frequency": {
+      "http_status": 200,
+      "returned_rows": 167,
+      "truncated": false
+    },
+    "member_activity": {
+      "http_status": 200,
+      "returned_rows": 2000,
+      "truncated": true
+    },
+    "daily_activity": {
+      "http_status": 200,
+      "returned_rows": 728,
+      "truncated": false
+    },
+    "monthly_activity": {
+      "http_status": 200,
+      "returned_rows": 24,
+      "truncated": false
+    },
+    "common_pairs": {
+      "http_status": 200,
+      "returned_rows": 2000,
+      "truncated": true
+    },
+    "basket_sizes": {
+      "http_status": 200,
+      "returned_rows": 2000,
+      "truncated": true
+    },
+    "filtered_records": {
+      "http_status": 200,
+      "returned_rows": 2000,
+      "truncated": true
+    }
+  },
+  "embedded_network": {
+    "pairs": 20,
+    "products": 28
+  },
+  "ranking_comparison": {
+    "count": {
+      "item": "other vegetables",
+      "cooccurrence": 222,
+      "source_baskets": 2363,
+      "target_baskets": 1827,
+      "total_baskets": 14963,
+      "support": 0.014836596939116486,
+      "confidence": 0.09394837071519255,
+      "baseline_rate": 0.12210118291786407,
+      "lift": 0.7694304712706219,
+      "support_pct": 1.4836596939116486,
+      "confidence_pct": 9.394837071519255,
+      "baseline_pct": 12.210118291786406
+    },
+    "lift": {
+      "item": "semi-finished bread",
+      "cooccurrence": 25,
+      "source_baskets": 2363,
+      "target_baskets": 142,
+      "total_baskets": 14963,
+      "support": 0.001670787943594199,
+      "confidence": 0.010579771476936098,
+      "baseline_rate": 0.009490075519615051,
+      "lift": 1.1148247930239072,
+      "support_pct": 0.1670787943594199,
+      "confidence_pct": 1.0579771476936097,
+      "baseline_pct": 0.9490075519615051
+    }
+  },
+  "matched_months": 24,
+  "matched_edges": 6260,
+  "graph": {
+    "nodes": 167,
+    "edges": 6260,
+    "pair_operations": 37686,
+    "pair_budget": 1000000,
+    "recommendation_count": 5
+  },
+  "charts": {
+    "items": {
+      "http_status": 200,
+      "bytes": 5038
+    },
+    "trend": {
+      "http_status": 200,
+      "bytes": 6752
+    },
+    "sizes": {
+      "http_status": 200,
+      "bytes": 5273
+    },
+    "ecdf": {
+      "http_status": 200,
+      "bytes": 3708
+    },
+    "members": {
+      "http_status": 200,
+      "bytes": 9063
+    }
+  },
+  "exported_records": 38765,
+  "export_matches_database": true,
+  "exported_members": 3898,
+  "matching_sql_ranks": 2000,
+  "exported_summary_metrics": 13,
+  "exported_rejected_rows": 0,
+  "total_seconds": 48.9446,
+  "completed_utc": "2026-12-14T00:09:44.794181+00:00"
+}

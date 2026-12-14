@@ -1,0 +1,70 @@
+Found 34 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, database, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying database.0001_initial... OK
+  Applying database.0002_importoperation... OK
+  Applying database.0003_datasetrevision... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_claim_storage_error_is_not_misreported_as_a_replay (tests.test_write_contracts.ImportGuardTests.test_claim_storage_error_is_not_misreported_as_a_replay) ... ok
+test_invalid_mode_cannot_consume_a_valid_confirmation (tests.test_write_contracts.ImportGuardTests.test_invalid_mode_cannot_consume_a_valid_confirmation) ... ok
+test_malformed_confirmation_stops_before_csv_processing (tests.test_write_contracts.ImportGuardTests.test_malformed_confirmation_stops_before_csv_processing) ... ok
+test_audit_write_failure_reverts_each_mutation_and_revision (tests.test_write_contracts.RepositoryWriteTests.test_audit_write_failure_reverts_each_mutation_and_revision) ... ok
+test_invalid_replacement_preserves_the_previous_dataset (tests.test_write_contracts.RepositoryWriteTests.test_invalid_replacement_preserves_the_previous_dataset) ... ok
+test_ambiguous_or_unavailable_reports_do_not_fall_back_to_other_data (tests.test_report_boundaries.ReportBoundaryTests.test_ambiguous_or_unavailable_reports_do_not_fall_back_to_other_data) ... ok
+test_following_an_edit_or_delete_link_after_removal_returns_404 (tests.test_report_boundaries.ReportBoundaryTests.test_following_an_edit_or_delete_link_after_removal_returns_404) ... ok
+test_narrowing_to_exactly_the_budget_keeps_every_item_in_the_basket (tests.test_report_boundaries.ReportBoundaryTests.test_narrowing_to_exactly_the_budget_keeps_every_item_in_the_basket) ... ok
+test_over_budget_never_offers_partial_results_or_logs_a_download (tests.test_report_boundaries.ReportBoundaryTests.test_over_budget_never_offers_partial_results_or_logs_a_download) ... ok
+test_pair_budget_is_enforced_before_the_sql_display_limit (tests.test_report_boundaries.ReportBoundaryTests.test_pair_budget_is_enforced_before_the_sql_display_limit) ... ok
+test_stale_delete_after_move_requires_review_before_retry (tests.test_system_journey.RecordJourneyTests.test_stale_delete_after_move_requires_review_before_retry) ... ok
+test_outer_rollback_drops_the_event_and_only_retry_is_logged (tests.test_write_contracts.AuditCommitTests.test_outer_rollback_drops_the_event_and_only_retry_is_logged) ... ok
+test_bad_source_metadata_falls_back_for_accepted_and_rejected_rows (tests.test_processing_boundaries.CleaningEvidenceTests.test_bad_source_metadata_falls_back_for_accepted_and_rejected_rows) ... ok
+test_multiline_rejection_preserves_source_lines_after_deduplication (tests.test_processing_boundaries.CleaningEvidenceTests.test_multiline_rejection_preserves_source_lines_after_deduplication) ... ok
+test_unknown_rules_do_not_silently_reinterpret_a_saved_preview (tests.test_processing_boundaries.CleaningEvidenceTests.test_unknown_rules_do_not_silently_reinterpret_a_saved_preview) ... ok
+test_invalid_limit_types_are_rejected_even_when_equal_to_one (tests.test_processing_boundaries.LoaderBoundaryTests.test_invalid_limit_types_are_rejected_even_when_equal_to_one) ... ok
+test_later_read_failure_cannot_publish_a_partial_dataset (tests.test_processing_boundaries.LoaderBoundaryTests.test_later_read_failure_cannot_publish_a_partial_dataset) ... ok
+test_one_row_limit_counts_records_and_reads_only_one_extra_byte (tests.test_processing_boundaries.LoaderBoundaryTests.test_one_row_limit_counts_records_and_reads_only_one_extra_byte) ... ok
+test_path_text_and_decoded_stream_are_not_treated_as_bytes (tests.test_processing_boundaries.LoaderBoundaryTests.test_path_text_and_decoded_stream_are_not_treated_as_bytes) ... ok
+test_short_read_at_a_record_boundary_is_not_eof (tests.test_processing_boundaries.LoaderBoundaryTests.test_short_read_at_a_record_boundary_is_not_eof) ... ok
+test_short_reads_still_enforce_the_cumulative_byte_limit (tests.test_processing_boundaries.LoaderBoundaryTests.test_short_reads_still_enforce_the_cumulative_byte_limit) ... ok
+test_control_prefix_is_protected_only_in_the_spreadsheet_view (tests.test_processing_boundaries.MemberExportTests.test_control_prefix_is_protected_only_in_the_spreadsheet_view) ... ok
+test_case_folding_can_push_an_item_past_the_limit (tests.test_processing_boundaries.ValidationBoundaryTests.test_case_folding_can_push_an_item_past_the_limit) ... ok
+test_century_dates_and_ascii_date_layout (tests.test_processing_boundaries.ValidationBoundaryTests.test_century_dates_and_ascii_date_layout) ... ok
+test_collapsing_spaces_cannot_hide_an_oversized_raw_item (tests.test_processing_boundaries.ValidationBoundaryTests.test_collapsing_spaces_cannot_hide_an_oversized_raw_item) ... ok
+test_non_text_fields_are_not_coerced (tests.test_processing_boundaries.ValidationBoundaryTests.test_non_text_fields_are_not_coerced) ... ok
+test_shared_date_validator_never_guesses_or_repairs_dates (tests.test_processing_boundaries.ValidationBoundaryTests.test_shared_date_validator_never_guesses_or_repairs_dates) ... ok
+test_budget_counts_repeated_pair_contributions_across_baskets (tests.test_ranking_boundaries.PairBudgetTests.test_budget_counts_repeated_pair_contributions_across_baskets) ... ok
+test_invalid_item_leaves_neither_old_nor_partial_results (tests.test_ranking_boundaries.PairBudgetTests.test_invalid_item_leaves_neither_old_nor_partial_results) ... ok
+test_pair_budget_requires_a_nonnegative_integer (tests.test_ranking_boundaries.PairBudgetTests.test_pair_budget_requires_a_nonnegative_integer) ... ok
+test_zero_budget_accepts_singletons_but_rejects_the_first_pair (tests.test_ranking_boundaries.PairBudgetTests.test_zero_budget_accepts_singletons_but_rejects_the_first_pair) ... ok
+test_item_ranking_uses_record_count_only_to_break_basket_ties (tests.test_ranking_boundaries.RankingBoundaryTests.test_item_ranking_uses_record_count_only_to_break_basket_ties) ... ok
+test_network_default_excludes_19_and_ranks_20_ahead_of_21_by_lift (tests.test_ranking_boundaries.RankingBoundaryTests.test_network_default_excludes_19_and_ranks_20_ahead_of_21_by_lift) ... ok
+test_ties_at_the_maximum_top_k_use_names_instead_of_input_order (tests.test_ranking_boundaries.RankingBoundaryTests.test_ties_at_the_maximum_top_k_use_names_instead_of_input_order) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.403s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

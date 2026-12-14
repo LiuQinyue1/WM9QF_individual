@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if form.errors %}Check file · {% elif preview %}Cleaning preview · {% endif %}Import data{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Import data</h1><p class="page-subtitle">Check your CSV, review the cleaning results, then confirm the import.</p></div>
+  {% if perms.database.view_basketitem %}<a class="button button-secondary" href="{% url 'records' %}">View records</a>{% endif %}
+</div>
+<div class="grid grid-2">
+  <section class="panel" aria-labelledby="upload-title">
+    <div class="row-title">
+      <h2 id="upload-title">Choose a dataset</h2>
+      {% include "partials/help.html" with key="import-mode" label="Import modes" tip="Append adds accepted rows to your current data. Replace clears the current data before adding those rows. Both options require confirmation." only %}
+    </div>
+    <p class="panel-description">Choose one comma-separated CSV file. All fields are required.
+      <a href="{% static 'csv/basket-template.csv' %}" download>Download a blank template</a>
+    </p>
+    {% if form.errors %}<p role="alert" class="notice notice-warning">Preview failed. Check the error below, then select your file again.</p>{% endif %}
+    {% if perms.database.import_basketitem %}<form class="form-stack" method="post" enctype="multipart/form-data" action="{% url 'imports' %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="preview">
+      {{ form.as_p }}
+      <button class="button" type="submit" data-busy-label="Checking data…">Preview cleaning</button>
+    </form>{% endif %}
+  </section>
+  <aside class="panel" aria-labelledby="import-notes-title">
+    <div class="row-title">
+      <h2 id="import-notes-title">CSV format</h2>
+      {% include "partials/help.html" with key="csv-format" label="Preparing a CSV" tip="If you use a spreadsheet, format the member column as text to keep leading zeroes. Save the file as UTF-8 CSV." only %}
+    </div>
+    <ul>
+      <li>Required columns: <code>Member_number</code> (or <code>Member number</code>), <code>Date</code> and <code>itemDescription</code>.</li>
+      <li>Member ID: 1–64 ASCII letters, digits, hyphens or underscores. Start with a letter or digit. Keep leading zeroes.</li>
+      <li>Use one date format throughout: <code>DD-MM-YYYY</code> or <code>YYYY-MM-DD</code>. Include leading zeroes.</li>
+      <li>Item: 1–200 characters, including a letter or number. Do not start with =, +, - or @. Quote items containing commas.</li>
+      <li>Leave out blank lines. Missing fields, NULL, NaN, N/A and #N/A are rejected. Each member and date defines one basket. Repeated observations are kept by default.</li>
+    </ul>
+    <p class="notice">Example row: <code>0001,21-07-2015,"Milk, whole"</code><br>
+      A malformed file stops the preview. Invalid values appear in the rejection report. Only accepted rows can be saved.</p>
+  </aside>
+</div>
+{% if has_last_import %}
+<section class="panel" aria-labelledby="last-import-title">
+  <div class="row-title">
+    <h2 id="last-import-title">Last completed import</h2>
+    {% include "partials/help.html" with key="import-history" label="Last completed import" tip="These counts cover the last file you confirmed. Previewing another file leaves them unchanged." only %}
+  </div>
+  <dl class="detail-list">{% for label, value in last_summary.items %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+  {% if perms.database.export_basketitem and last_report_id %}<p><a href="{% url 'export_rejected' %}?source=last&amp;report={{ last_report_id }}">Download rejected rows and reasons</a></p>{% endif %}
+</section>
+{% endif %}
+{% if preview %}
+<section class="panel" id="preview" tabindex="-1" data-preview aria-labelledby="preview-title">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">Review before saving</p>
+      <div class="row-title">
+        <h2 id="preview-title">Cleaning preview</h2>
+        {% include "partials/help.html" with key="import-preview" label="Reading the preview" tip="The counts cover the whole file. Use the source row numbers in the sample tables to find entries in your CSV." only %}
+      </div>
+    </div>
+    <span class="badge filename">{{ pending.file_name }}</span>
+  </div>
+  <dl class="detail-list">
+    {% for label, value in preview.summary.items %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+  </dl>
+  <div class="table-wrap" role="region" aria-label="Accepted CSV rows" tabindex="0">
+    <table class="data-table">
+      <caption>First {{ preview_records|length }} accepted records</caption>
+      <thead><tr><th scope="col">Source row</th><th scope="col">Member</th><th scope="col">Date</th><th scope="col">Item</th></tr></thead>
+      <tbody>{% for row in preview_records %}<tr><td>{{ row.source_row }}</td><td>{{ row.member_number }}</td><td>{{ row.transaction_date|date:"Y-m-d" }}</td><td>{{ row.item_description }}</td></tr>{% empty %}<tr><td colspan="4">No records were accepted.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% if preview_rejected %}
+  <p role="status" class="notice notice-warning">{{ preview.summary.rejected_rows }} rejected. Check the source lines below. Rejected rows will not be saved as basket records.</p>
+  <div class="table-wrap" role="region" aria-label="Rejected CSV rows and reasons" tabindex="0">
+    <table class="data-table">
+      <caption>First {{ preview_rejected|length }} rejected records</caption>
+      <thead><tr><th scope="col">Source row</th><th scope="col">Member</th><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Reason</th></tr></thead>
+      <tbody>{% for row in preview_rejected %}<tr><td>{{ row.source_row }}</td><td>{{ row.member_number }}</td><td>{{ row.transaction_date }}</td><td>{{ row.item_description }}</td><td>{{ row.reason }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% if perms.database.export_basketitem %}<p><a href="{% url 'export_rejected' %}?source=preview&amp;report={{ pending.report_id }}">Download rejected rows and reasons</a></p>{% endif %}
+  {% endif %}
+  {% if preview.records and perms.database.import_basketitem %}
+  <form class="confirmation" method="post" action="{% url 'imports' %}">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="commit">
+    <input type="hidden" name="token" value="{{ pending.token }}">
+    {% if pending.mode == 'replace' %}
+    <div class="notice notice-warning"><strong>Replace existing basket data</strong><p>This replaces the current dataset. Application accounts are retained.</p></div>
+    <label class="checkbox-row"><input type="checkbox" name="confirm_replace" value="on" required> I confirm that the existing basket data should be replaced.</label>
+    {% else %}
+    <p class="muted">Accepted records will be added to the current dataset.</p>
+    {% endif %}
+    <button class="button{% if pending.mode == 'replace' %} button-danger{% endif %}" type="submit" data-busy-label="Importing records…">Confirm {{ pending.mode }} import</button>
+  </form>
+  {% else %}<p class="notice notice-warning">There are no accepted records to import. Correct the CSV and upload it again.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

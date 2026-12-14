@@ -1,0 +1,113 @@
+<section class="panel" id="relationships" tabindex="-1" aria-labelledby="related-title">
+  <div class="panel-heading"><div><h2 id="related-title" class="section-title">Item relationships</h2><p class="panel-description">Choose one item to see what appears with it. Leave it blank to explore the network. {% include "partials/help.html" with key="relationships" label="item relationships" tip="Suggestions show how many baskets contain each item. Rank by count for frequent pairs or lift for unusually strong links. The minimum also filters the network." only %}</p></div>{% if graph_info %}<span class="badge">{{ graph_info.nodes|default:0 }} items · {{ graph_info.edges|default:0 }} connections</span>{% endif %}</div>
+  {% if graph_info.error %}<p class="notice notice-warning">{{ graph_info.error }}</p>{% endif %}
+  {% if recommendation_form %}
+  <form class="filter-form association-form" method="get" action="{% url 'analytics' %}#relationships">
+    {% for field in filter_form %}{% if field.value %}<input type="hidden" name="{{ field.html_name }}" value="{{ field.value }}">{% endif %}{% endfor %}
+    {% if activity %}{% include "partials/activity_fields.html" %}{% endif %}
+    {{ recommendation_form.as_p }}
+    <div class="form-actions"><button class="button" type="submit">Find related items</button></div>
+  </form>
+  <datalist id="item-choices">
+    {% for name, count in item_choices %}<option value="{{ name }}" label="{{ count }} basket{{ count|pluralize }}"></option>{% endfor %}
+  </datalist>
+  {% if graph_info.nodes > item_choices|length %}
+  <p class="form-help">Suggestions cover the 500 most frequent items. Submit a partial name to search all items in this selection.</p>
+  {% endif %}
+  {% endif %}
+  {% if results_ready %}
+  <p class="form-help">Recommendations and the network keep the member, date, size and frequency limits. They ignore the item name filter so that the comparison includes baskets without that item.</p>
+  {% if source_item and not graph_info.error %}
+  {% if source_baskets %}
+  <div class="association-scope">
+    <strong>{{ source_item }}</strong> appears in {{ source_baskets }} of {{ baseline_baskets }} baseline baskets. Its weighted degree is <strong>{{ source_degree }}</strong> across all product pairs.
+  </div>
+  {% endif %}
+  {% if recommendations %}
+  <div class="table-wrap" role="region" aria-label="Related item ranking" tabindex="0">
+    <table class="data-table">
+      <caption>Related to {{ source_item }} · {{ rank_label }} ranking · at least {{ minimum }} shared baskets</caption>
+      <thead><tr><th scope="col">Related item</th><th scope="col">Shared baskets</th><th scope="col">Support</th><th scope="col">Confidence</th><th scope="col">Baseline rate</th><th scope="col">Lift</th></tr></thead>
+      <tbody>
+      {% for row in recommendation_rows %}
+        <tr>
+          <th scope="row">{{ row.item }}</th>
+          <td>{{ row.cooccurrence }}</td>
+          <td>{{ row.support_pct|floatformat:2 }}%</td>
+          <td>{{ row.confidence_pct|floatformat:row.rate_digits }}%</td>
+          <td>{{ row.baseline_pct|floatformat:row.rate_digits }}%</td>
+          <td><strong class="{% if row.lift > 1 %}above-rate{% elif row.lift < 1 %}below-rate{% endif %}">{{ row.lift_label }}</strong>{% if row.lift < 1 %} <span class="rate-note">below baseline</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="form-help">Support is the share of all baskets containing both items. Confidence is the related item's share among baskets containing {{ source_item }}. Lift divides confidence by its baseline rate. A lift below 1 means the related item appears less often with {{ source_item }} than it does overall. For a fixed source, confidence and count give the same order. {% include "partials/help.html" with key="related" label="recommendation scores" tip="Support uses all baseline baskets. Confidence uses only baskets containing your chosen item. Compare confidence to the related product’s usual rate to see how much more or less often it appears." only %}</p>
+  {% elif source_baskets and not source_degree %}
+  <p class="notice">No other items share a basket with this item in the current selection.</p>
+  {% elif source_baskets %}
+  <p class="notice">No related items meet the minimum of {{ minimum }} shared baskets. Lower the minimum or broaden the filters.</p>
+  {% elif item_matches %}
+  <div class="notice message-info">
+    <p>Choose a full item name for “{{ source_item }}”.</p>
+    <ul class="item-matches">
+      {% for name, count in item_matches %}
+      <li><a href="{% querystring item=name %}#relationships">{{ name }}</a> ({{ count }} basket{{ count|pluralize }})</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% else %}
+  <p class="notice">No item matches “{{ source_item }}” in the current selection. Check the name or broaden the filters.</p>
+  {% endif %}
+  {% endif %}
+  {% if not graph_info.error %}
+  <section id="network" tabindex="-1" aria-labelledby="network-title">
+    <div class="panel-heading">
+      <div class="row-title"><h2 id="network-title" class="section-title">Product network</h2>{% include "partials/help.html" with key="links" label="network selection" tip="The network shows up to 20 pairs with lift above 1 that meet the minimum. The total connections at the top include all product pairs, even those omitted from this diagram." only %}</div>
+      <span class="badge">At least {{ minimum }} shared baskets</span>
+    </div>
+    {% if network %}
+    <p class="panel-description">The top {{ network.arcs|length }} qualifying pairs by lift across {{ baseline_baskets }} baskets. A thicker arc means more shared baskets. Dashed orange arcs mark lift of 1.30 or more. {% include "partials/help.html" with key="network" label="product network" tip="Follow an arc between products. Lift compares their shared basket count to what independent buying would predict. A lift of 1.30 means 30% above that expectation. A link cannot establish cause." only %}</p>
+    <div class="network-grid">
+      <figure class="network-chart">
+        <div class="graphic-frame">{% include "network.svg" %}</div>
+        <figcaption>A larger circle means a higher weighted degree, the sum of the product’s shared basket counts across all neighbours, including those omitted here.</figcaption>
+        <div class="detail-help">
+          {% include "partials/help.html" with key="degree" label="weighted degree" tip="Add the number of shared baskets across all of a product’s neighbours. Each basket can add several links, so the result can exceed the number of baskets that contain that product." only %}
+          <details id="degree-data">
+          <summary>Product names and weighted degrees</summary>
+          <p class="form-help">A basket with three different products adds two to the weighted degree of each product.</p>
+          <div class="table-wrap" role="region" aria-label="Network node weights" tabindex="0"><table class="data-table">
+            <caption>Degree across all neighbours of each displayed product</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col">Weighted degree</th></tr></thead>
+            <tbody>{% for node in network.nodes %}<tr><th scope="row">{{ node.name }}</th><td>{{ node.degree }}</td></tr>{% endfor %}</tbody>
+          </table></div>
+          </details>
+        </div>
+      </figure>
+      <div class="table-wrap" role="region" aria-label="Above-baseline product pairs" tabindex="0"><table class="data-table">
+        <caption>Highest lift among pairs with lift above 1</caption>
+        <thead><tr><th scope="col">Product pair</th><th scope="col" class="table-number">Baskets</th><th scope="col" class="table-number">Lift</th></tr></thead>
+        <tbody>{% for edge in network.arcs %}
+          <tr><th scope="row">{{ edge.item_a }} <span class="pair-link">+</span> {{ edge.item_b }}</th><td class="table-number">{{ edge.baskets }}</td><td class="table-number">{{ edge.lift_label }}{% if edge.lift >= 1.3 %} <span class="sr-only">High lift, dashed arc</span>{% endif %}</td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </div>
+    {% else %}
+    <p class="notice">No pair with lift above 1 meets this threshold. Lower the minimum or widen the filters.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if pairs %}
+  <div class="row-title common-title"><h3>Most common pairs</h3> {% include "partials/help.html" with key="pairs" label="most common pairs" tip="These are the most frequent combinations after all basket filters, including the item filter. Each basket counts once per pair, in either order. The network minimum does not apply. Popular products often lead this list." only %}</div>
+  <div class="table-wrap" role="region" aria-label="Most common product pairs" tabindex="0">
+    <table class="data-table">
+      <caption>Most common pairs in the filtered baskets</caption>
+      <thead><tr><th scope="col">Item A</th><th scope="col">Item B</th><th scope="col">Shared baskets</th></tr></thead>
+      <tbody>{% for row in pairs %}<tr><td>{{ row.item_a }}</td><td>{{ row.item_b }}</td><td>{{ row.baskets }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="form-help">Each basket contributes once to a pair. These counts describe observed purchases.</p>
+  {% elif not graph_info.error %}<p class="form-help">No item pairs in the current selection.</p>{% endif %}
+  {% endif %}
+</section>

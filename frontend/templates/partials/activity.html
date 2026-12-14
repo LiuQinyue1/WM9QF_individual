@@ -1,0 +1,51 @@
+<section id="activity" class="panel plot-panel" tabindex="-1" aria-labelledby="activity-title">
+  <h2 id="activity-title" tabindex="-1">Basket activity</h2>
+  <p class="panel-description">Baskets per observed {{ activity.unit }}
+    {% include "partials/help.html" with key="activity" label="basket activity" tip="Range ends on the latest selected date. Group by sets the length of each period. Weeks run Monday to Sunday. Only this chart and its table change." only %}
+  </p>
+  <div class="time-controls">
+    <div class="period-row" role="group" aria-label="Chart range ending on the latest selected date">
+      <span>Range</span>
+      <div class="segments">
+        <a href="{% querystring window=None activity_page=None %}#activity" {% if activity.window == "all" %}aria-current="true"{% endif %}>All</a>
+        <a href="{% querystring window='day' interval='day' activity_page=None %}#activity" aria-label="1D, latest day" {% if activity.window == "day" %}aria-current="true"{% endif %}>1D</a>
+        <a href="{% querystring window='week' interval='day' activity_page=None %}#activity" aria-label="1W, last week" {% if activity.window == "week" %}aria-current="true"{% endif %}>1W</a>
+        <a href="{% querystring window='month' interval='day' activity_page=None %}#activity" aria-label="1M, last month" {% if activity.window == "month" %}aria-current="true"{% endif %}>1M</a>
+        <a href="{% querystring window='year' interval='month' activity_page=None %}#activity" aria-label="1Y, last year" {% if activity.window == "year" %}aria-current="true"{% endif %}>1Y</a>
+      </div>
+    </div>
+    <div class="period-row" role="group" aria-label="Group baskets by calendar period">
+      <span>Group by</span>
+      <div class="segments">
+        {% for unit in activity.units %}<a href="{% querystring interval=unit activity_page=None %}#activity" {% if unit == activity.unit %}aria-current="true"{% endif %}>{{ unit|capfirst }}</a>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <p class="period-caption">{{ activity.start|date:"j M Y" }}{% if activity.start != activity.end %} – {{ activity.end|date:"j M Y" }}{% endif %} · {{ activity.rows|length }} observed {{ activity.unit }}{{ activity.rows|length|pluralize }}</p>
+  {% if activity.rows|length == 1 %}
+  <p class="single-period"><strong>{{ activity.rows.0.baskets }}</strong> basket{{ activity.rows.0.baskets|pluralize }} in this period. One point is available.</p>
+  {% endif %}
+  <figure class="chart">
+    <div class="graphic-frame">{{ activity.svg|safe }}</div>
+    {% if activity.rows|length > 320 %}<figcaption>For clarity the line keeps local highs and lows. Open the data table for every observed {{ activity.unit }}.</figcaption>{% endif %}
+  </figure>
+  <details class="plot-data activity-details" id="{% if activity.monthly %}monthly-data{% else %}period-data{% endif %}"{% if activity.expanded %} open{% endif %}>
+    <summary>{% if activity.unit == "day" %}Daily{% elif activity.unit == "week" %}Weekly{% elif activity.unit == "year" %}Yearly{% else %}Monthly{% endif %} data</summary>
+    <p class="form-help">Members and items are counted once per {{ activity.unit }}. Only observed periods appear. The first and last may be partial.{% if activity.unit == "week" %} Week labels use the ISO week year. A week can span two calendar years.{% endif %}</p>
+    {% include "partials/activity_table.html" with periods=activity.page title=activity.unit %}
+    {% if activity.page.has_other_pages %}
+      <nav class="period-pages" aria-label="Activity data pages">
+        {% if activity.page.has_previous %}<a href="{% querystring activity_page=activity.page.previous_page_number %}#{% if activity.monthly %}monthly-data{% else %}period-data{% endif %}">Previous</a>{% endif %}
+        <span>Page {{ activity.page.number }} of {{ activity.page.paginator.num_pages }}</span>
+        {% if activity.page.has_next %}<a href="{% querystring activity_page=activity.page.next_page_number %}#{% if activity.monthly %}monthly-data{% else %}period-data{% endif %}">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+  </details>
+  {% if not activity.monthly and dashboard.monthly|length > 1 %}
+  <details class="plot-data activity-details" id="monthly-data">
+    <summary>Monthly data for the mini charts</summary>
+    <p class="form-help">The mini charts cover up to 24 observed months across your full selection.</p>
+    {% include "partials/activity_table.html" with periods=dashboard.monthly|slice:"-24:" title="month" %}
+  </details>
+  {% endif %}
+</section>

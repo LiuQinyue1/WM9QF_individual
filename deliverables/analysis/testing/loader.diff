@@ -1,0 +1,30 @@
+--- a/data_processing/loader.py
++++ b/data_processing/loader.py
+@@ -54,14 +54,21 @@
+         if isinstance(source, bytes):
+             content = source
+         elif hasattr(source, "read"):
+-            try:
+-                content = source.read(self.max_bytes + 1)
+-            except (OSError, ValueError) as error:
+-                raise ValidationError("The uploaded file could not be read.") from error
++            # A short read can end on a valid row without reaching EOF.
++            buffer = io.BytesIO()
++            while buffer.tell() <= self.max_bytes:
++                try:
++                    chunk = source.read(self.max_bytes + 1 - buffer.tell())
++                except (OSError, ValueError) as error:
++                    raise ValidationError("The uploaded file could not be read.") from error
++                if not isinstance(chunk, bytes):
++                    raise ValidationError("The CSV upload must be a binary file stream.")
++                if not chunk:
++                    break
++                buffer.write(chunk)
++            content = buffer.getvalue()
+         else:
+             raise ValidationError("CSV input must be bytes or a binary file stream.")
+-        if not isinstance(content, bytes):
+-            raise ValidationError("The CSV upload must be a binary file stream.")
+         if len(content) > self.max_bytes:
+             raise ResourceLimitError(f"CSV exceeds the {self.max_bytes}-byte upload limit.")
+         return content

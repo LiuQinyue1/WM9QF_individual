@@ -1,0 +1,17 @@
+[run]
+branch = True
+source = .
+omit =
+    tests/*
+    */.venv*/*
+    */venv/*
+    */site-packages/*
+    */__pycache__/*
+    */storage/*
+
+[report]
+show_missing = True
+precision = 2
+
+[html]
+directory = htmlcov

@@ -1,0 +1,96 @@
+{
+  "python": "3.14.5",
+  "platform": "Windows",
+  "source_sha256": "009a65ac0b8d8679b2a3fbc6c491aea307a42ad928f348c5add75e899c9c54fd",
+  "graph": {
+    "items": 167,
+    "edges": 6260,
+    "baskets": 14963
+  },
+  "method": "Alternate heap and full-sort order. Compare exact ordered outputs before timing. Both use the same application code, candidate stream and tie-breaks.",
+  "excluded": "CSV input, cleaning, graph construction, SQL, HTTP and page rendering",
+  "all_sources_lift_k5_min20": {
+    "outputs_match": true,
+    "workloads_per_trial": 10,
+    "milliseconds_per_workload": {
+      "heap": [
+        1.82061,
+        1.89112,
+        2.16446,
+        2.03205,
+        1.94823,
+        2.01233,
+        2.36205
+      ],
+      "full_sort": [
+        1.59615,
+        1.57769,
+        1.73493,
+        1.67059,
+        1.71664,
+        1.65994,
+        1.69686
+      ]
+    },
+    "median_ms": {
+      "heap": 2.01233,
+      "full_sort": 1.67059
+    }
+  },
+  "all_sources_lift_k5_min1": {
+    "outputs_match": true,
+    "workloads_per_trial": 10,
+    "milliseconds_per_workload": {
+      "heap": [
+        10.15866,
+        8.70447,
+        8.54148,
+        7.64126,
+        7.75175,
+        8.42804,
+        8.38088
+      ],
+      "full_sort": [
+        10.02126,
+        9.56129,
+        8.37369,
+        8.17167,
+        8.16531,
+        8.64069,
+        8.80259
+      ]
+    },
+    "median_ms": {
+      "heap": 8.42804,
+      "full_sort": 8.64069
+    }
+  },
+  "most_common_pairs_k10": {
+    "outputs_match": true,
+    "workloads_per_trial": 10,
+    "milliseconds_per_workload": {
+      "heap": [
+        1.81563,
+        1.7524,
+        1.78246,
+        1.82605,
+        1.78782,
+        1.98443,
+        1.76505
+      ],
+      "full_sort": [
+        3.92947,
+        4.30169,
+        3.88398,
+        3.84023,
+        3.78207,
+        3.89223,
+        3.89875
+      ]
+    },
+    "median_ms": {
+      "heap": 1.78782,
+      "full_sort": 3.89223
+    }
+  }
+}

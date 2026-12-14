@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if form.errors %}Check details · {% endif %}{% if editing %}Edit record{% else %}Add record{% endif %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{% if editing %}Edit record{% else %}Add record{% endif %}</h1>
+    <p class="page-subtitle">The member and date determine the basket to which this record belongs.
+      {% if editing %}
+        {% include "partials/help.html" with key="edit-record" label="Moving a record" tip="Changing the member or date moves this item to a different basket. Other records stay in their original basket." only %}
+      {% else %}
+        {% include "partials/help.html" with key="add-record" label="Adding items to a basket" tip="Enter one item per record. To add another item to the same basket, use the same member number and date." only %}
+      {% endif %}
+    </p>
+  </div>
+  {% if perms.database.view_basketitem %}<a class="button button-secondary" href="{% url 'records' %}">Back to records</a>{% endif %}
+</div>
+<div class="panel form-panel">
+  <form class="form-stack" method="post">
+    {% csrf_token %}
+    <p class="form-help">All fields are required. Preserve any leading zeroes in the member number.</p>
+    {{ form.as_p }}
+    <div class="form-actions">{% if editing and perms.database.change_basketitem or not editing and perms.database.add_basketitem %}<button class="button" type="submit" data-busy-label="Saving record…">Save record</button>{% endif %}{% if perms.database.view_basketitem %}<a class="button button-quiet" href="{% url 'records' %}">Cancel</a>{% endif %}</div>
+  </form>
+</div>
+{% endblock %}
