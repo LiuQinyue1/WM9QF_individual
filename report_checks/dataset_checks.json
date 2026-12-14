@@ -1,0 +1,203 @@
+{
+ "totals": {
+  "rows": 38765,
+  "baskets": 14963,
+  "items": 167,
+  "edges": 6260,
+  "pair_total": 37686,
+  "items_in_one_basket": [
+   "kitchen utensil",
+   "preservation products"
+  ]
+ },
+ "join_without_distinct": {
+  "raw_total": 39387,
+  "dedup_total": 37686,
+  "raw_milk_vegetables": 243,
+  "dedup_milk_vegetables": 222,
+  "raw_pairs_at_threshold": 446,
+  "dedup_pairs_at_threshold": 412,
+  "edges": 6260,
+  "inflated_edges": 831,
+  "wrongly_pass_threshold": 34
+ },
+ "thresholds": [
+  {
+   "minimum": 1,
+   "pairs": 6260,
+   "pairs_above_one": 2994,
+   "sources_without_candidates": 0,
+   "sources_with_candidates": 167,
+   "sources_returning_five": 164,
+   "sources_five_above_one": 164,
+   "sources_milk_first_by_count": 102,
+   "sources_at_most_five": 3
+  },
+  {
+   "minimum": 10,
+   "pairs": 962,
+   "pairs_above_one": 232,
+   "sources_without_candidates": 70,
+   "sources_with_candidates": 97,
+   "sources_returning_five": 67,
+   "sources_five_above_one": 46,
+   "sources_milk_first_by_count": 80,
+   "sources_at_most_five": 101
+  },
+  {
+   "minimum": 20,
+   "pairs": 412,
+   "pairs_above_one": 65,
+   "sources_without_candidates": 103,
+   "sources_with_candidates": 64,
+   "sources_returning_five": 40,
+   "sources_five_above_one": 7,
+   "sources_milk_first_by_count": 56,
+   "sources_at_most_five": 133
+  },
+  {
+   "minimum": 30,
+   "pairs": 204,
+   "pairs_above_one": 18,
+   "sources_without_candidates": 121,
+   "sources_with_candidates": 46,
+   "sources_returning_five": 27,
+   "sources_five_above_one": 1,
+   "sources_milk_first_by_count": 42,
+   "sources_at_most_five": 142
+  },
+  {
+   "minimum": 50,
+   "pairs": 90,
+   "pairs_above_one": 7,
+   "sources_without_candidates": 138,
+   "sources_with_candidates": 29,
+   "sources_returning_five": 14,
+   "sources_five_above_one": 0,
+   "sources_milk_first_by_count": 28,
+   "sources_at_most_five": 157
+  }
+ ],
+ "whole_milk": {
+  "candidates": 62,
+  "candidates_above_one": 3,
+  "top_five_by_lift": [
+   [
+    "semi-finished bread",
+    25,
+    1.115
+   ],
+   [
+    "detergent",
+    21,
+    1.031
+   ],
+   [
+    "ham",
+    41,
+    1.014
+   ],
+   [
+    "bottled beer",
+    107,
+    0.999
+   ],
+   [
+    "candy",
+    32,
+    0.942
+   ]
+  ],
+  "count_rank_of_lift_leader": 55,
+  "vegetables_rate_percent": 12.21,
+  "vegetables_rate_with_milk_percent": 9.395,
+  "bread_rate_percent": 0.949,
+  "bread_rate_with_milk_percent": 1.058
+ },
+ "years": {
+  "2014": {
+   "baskets": 7981,
+   "large_baskets": 6,
+   "pairs": 12659,
+   "pairs_from_large_baskets": 80,
+   "single_item_baskets": 125,
+   "days": 364,
+   "baskets_by_month": [
+    665,
+    623,
+    608,
+    678,
+    711,
+    674,
+    680,
+    690,
+    651,
+    697,
+    647,
+    657
+   ]
+  },
+  "2015": {
+   "baskets": 6982,
+   "large_baskets": 740,
+   "pairs": 25027,
+   "pairs_from_large_baskets": 11775,
+   "single_item_baskets": 80,
+   "days": 364,
+   "baskets_by_month": [
+    622,
+    546,
+    573,
+    566,
+    617,
+    579,
+    578,
+    640,
+    549,
+    569,
+    604,
+    539
+   ]
+  }
+ },
+ "members": {
+  "members": 3898,
+  "most_shopping_days": 11,
+  "members_with_most_days": [
+   "1379",
+   "2193",
+   "2271",
+   "3737",
+   "4338"
+  ],
+  "repeat_purchase_members": 1789,
+  "members_behind_milk_vegetable_baskets": 215,
+  "example_basket_rows": {
+   "whole milk": 4,
+   "pip fruit": 1,
+   "waffles": 1,
+   "coffee": 1,
+   "chocolate": 1
+  }
+ },
+ "chance_baselines": {
+  "incidences": 38006,
+  "pair_total": 37686,
+  "ratio_to_lift": 1.2808,
+  "milk_pairs": {
+   "other vegetables": {
+    "observed": 222,
+    "independent": 288.53,
+    "configuration": 225.27
+   },
+   "semi-finished bread": {
+    "observed": 25,
+    "independent": 22.43,
+    "configuration": 17.51
+   }
+  },
+  "top_ten_above_configuration": 5,
+  "eligible_above_independent": 65,
+  "eligible_above_configuration": 270
+ }
+}

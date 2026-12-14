@@ -1,0 +1,57 @@
+{
+ "train_baskets": 7981,
+ "test_baskets": 6982,
+ "singletons": 80,
+ "queries": 19901,
+ "strategies": {
+  "popular": {
+   "nonempty": 19901,
+   "hits": 8826,
+   "rate": 44.35,
+   "items": 6
+  },
+  "count_min1": {
+   "nonempty": 19901,
+   "hits": 7820,
+   "rate": 39.29,
+   "items": 84
+  },
+  "count_min20": {
+   "nonempty": 10690,
+   "hits": 3780,
+   "rate": 18.99,
+   "items": 9
+  },
+  "popular_same_length": {
+   "nonempty": 10690,
+   "hits": 3898,
+   "rate": 19.59,
+   "items": 6
+  },
+  "count_min20_fill": {
+   "nonempty": 19901,
+   "hits": 8778,
+   "rate": 44.11,
+   "items": 9
+  },
+  "lift_min20": {
+   "nonempty": 10690,
+   "hits": 2904,
+   "rate": 14.59,
+   "items": 21
+  },
+  "lift_min20_fill": {
+   "nonempty": 19901,
+   "hits": 7902,
+   "rate": 39.71,
+   "items": 21
+  }
+ },
+ "extra": {
+  "empty_min20": 9211,
+  "empty_min20_popular_hits": 4210,
+  "full5": 6388,
+  "full5_popular_hits": 2637,
+  "full5_count_hits": 2589
+ }
+}
